@@ -3,13 +3,13 @@ const NOM_DU_SITE = "@mathieu-morin-dev";
 
 const nasProject = {
   images: {
-    infrastructure: "public/projects/nas/nas-truenas.png",
-    services: "public/projects/nas/services-homelab.svg",
-    remoteAccess: "public/projects/nas/tailscale-acces-distant.png",
-    monitoring: "assets/truenas-dashboard.png",
+    infrastructure: "assets/projects/nas/nas-truenas.png",
+    services: "assets/projects/nas/services-homelab.svg",
+    remoteAccess: "assets/projects/nas/tailscale-acces-distant.png",
+    monitoring: "assets/projects/nas/truenas-dashboard.png",
   },
   fallbacks: {
-    monitoring: "assets/truenas-dashboard.png",
+    monitoring: "assets/projects/nas/truenas-dashboard.png",
   },
 };
 

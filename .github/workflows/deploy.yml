@@ -21,8 +21,13 @@ jobs:
       - name: Recuperation du code
         uses: actions/checkout@v6
 
-      - name: Verification du portfolio
-        run: test -f index.html
+      - name: Verification des fichiers publics
+        working-directory: public
+        run: |
+          test -f index.html
+          test -f .htaccess
+          test -f robots.txt
+          test -f sitemap.xml
 
       - name: Deploiement SFTP automatique sur OVH
         uses: eiserv/easySFTP@v3.8.6
@@ -32,7 +37,7 @@ jobs:
           username: ${{ secrets.OVH_USERNAME }}
           password: ${{ secrets.OVH_PASSWORD }}
           host-key: ${{ secrets.OVH_SFTP_HOST_KEY }}
-          source: .
+          source: ./public/
           target: ./www/
           mode: overlay
           exclude: |

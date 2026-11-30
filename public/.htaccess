@@ -1,0 +1,16 @@
+RewriteEngine On
+
+# Canonicalise le domaine et force HTTPS une fois le certificat OVH actif.
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} ^www\.mathieu-morin-dev\.fr$ [NC]
+RewriteRule ^ https://mathieu-morin-dev.fr%{REQUEST_URI} [R=301,L]
+
+# Redirections des anciennes URL publiques après le déplacement des fichiers.
+RewriteRule ^projets-github/Dashboard/Front-end/(?:Index\.html)?$ /demos/dashboard/ [R=301,L]
+RewriteRule ^projets-github/projet-mini-dashboard/(?:index\.html)?$ /demos/mini-dashboard/ [R=301,L]
+RewriteRule ^projets-github/projet-calculatrice/(?:index\.html)?$ /demos/calculatrice/ [R=301,L]
+RewriteRule ^assets/(CV_Mathieu_Morin(?:_ATS_sdv)?\.pdf|Rapport_Agria_2026\.docx)$ /assets/documents/$1 [R=301,L]
+RewriteRule ^assets/truenas-dashboard\.png$ /assets/projects/nas/truenas-dashboard.png [R=301,L]
+RewriteRule ^public/projects/(.+)$ /assets/projects/$1 [R=301,L]
+
+DirectoryIndex index.html
