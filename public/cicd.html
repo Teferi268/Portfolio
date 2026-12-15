@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Déploiement continu sur OVH avec GitHub Actions - Mathieu Morin</title>
+    <meta name="description" content="J'ai remplacé mes transferts manuels avec FileZilla par un workflow GitHub Actions qui vérifie les fichiers de mon portfolio et les publie sur OVH en SFTP." />
+    <meta name="author" content="Mathieu Morin" />
+    <meta name="theme-color" content="#F1F3F5" />
+    <link rel="canonical" href="https://mathieu-morin-dev.fr/cicd.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Automatisation du déploiement de mon portfolio - Mathieu Morin" />
+    <meta property="og:description" content="Je décris mon workflow GitHub Actions, les contrôles avant le transfert SFTP et le passage de FileZilla au déploiement continu sur OVH." />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:url" content="https://mathieu-morin-dev.fr/cicd.html" />
+    <meta property="og:image" content="https://mathieu-morin-dev.fr/assets/projects/cicd/execution-reussie.png" />
+    <meta property="og:image:alt" content="Résumé d'un déploiement réussi du portfolio dans GitHub Actions" />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400..800&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <link rel="stylesheet" href="assets/css/style.css?v=20261215-cicd" />
+    <script src="assets/js/script.js?v=20261215-cicd" defer></script>
+  </head>
+  <body>
+    <script>
+      (() => {
+        const theme = localStorage.getItem("theme");
+        const dark = theme ? theme === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.body.classList.toggle("mode-sombre", dark);
+      })();
+    </script>
+    <a class="lien-rapide" href="#contenu">Aller au contenu</a>
+    <header>
+      <a class="chemin" href="index.html#WORK">@mathieu-morin-dev/WORK</a>
+      <nav class="menu" id="menu" aria-label="Navigation principale">
+        <a class="lien-navigation" href="index.html#ABOUT">ABOUT</a>
+        <a class="lien-navigation" href="index.html#WORK">WORK</a>
+        <a class="lien-navigation" href="index.html#CONTACT">CONTACT</a>
+      </nav>
+      <div class="actions-header">
+        <button class="bouton-theme" id="theme-btn" type="button" aria-label="Activer le mode sombre" aria-pressed="false">
+          <i class="fa-solid fa-sun soleil" aria-hidden="true"></i>
+          <i class="fa-solid fa-moon lune" aria-hidden="true"></i>
+        </button>
+        <button class="bouton-menu" id="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu">
+          <i class="fa-solid fa-bars ouvert" aria-hidden="true"></i>
+          <i class="fa-solid fa-xmark ferme" aria-hidden="true"></i>
+        </button>
+      </div>
+    </header>
+
+    <main class="page-detail-projet page-cicd" id="contenu">
+      <a class="retour-projets" href="index.html#WORK"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Retour aux projets</a>
+      <article>
+        <div class="detail-projet-entete">
+          <h1 class="titre">Automatisation CI/CD </h1>
+          <p class="detail-projet-description">
+            Même pour remplacer mon CV, je devais ouvrir FileZilla et transférer le PDF à la main
+            sur mon hébergement OVH. J'ai automatisé cette étape avec GitHub Actions pour pouvoir
+            gérer mes mises à jour depuis VS Code.
+          </p>
+          <div class="detail-projet-actions">
+            <a class="action-principale" href="https://github.com/Teferi268/Portfolio/blob/main/.github/workflows/deploy.yml" target="_blank" rel="noopener noreferrer">
+              <i class="fa-brands fa-github" aria-hidden="true"></i> Voir le YAML sur GitHub
+            </a>
+            <a href="#captures">Captures d'écran</a>
+          </div>
+          <ul class="technologies detail-projet-technologies" aria-label="Technologies utilisées">
+            <li>Git</li>
+            <li>GitHub Actions</li>
+            <li>YAML</li>
+            <li>easySFTP</li>
+            <li>OVH</li>
+          </ul>
+        </div>
+
+        <section class="detail-projet-section" aria-labelledby="fonctionnement">
+          <p class="detail-projet-section-label">Déploiement continu</p>
+          <h2 id="fonctionnement">De VS Code à la mise en ligne</h2>
+          <ol class="cicd-schema" aria-label="Parcours d'une modification jusqu'au serveur OVH">
+            <li><strong>VS Code</strong>Modification et commit Git</li>
+            <li><strong>GitHub</strong>Push sur <code>main</code></li>
+            <li><strong>GitHub Actions</strong>Contrôle de <code>public/</code></li>
+            <li><strong>OVH</strong>Envoi SFTP vers <code>./www/</code></li>
+          </ol>
+          <p>
+            Dans VS Code, je regroupe mes modifications dans un commit Git. Tant qu'il reste
+            sur mon ordinateur, le site ne change pas. C'est le <code>push</code> sur <code>main</code>
+            qui lance le workflow. Avec <code>workflow_dispatch</code>, je peux aussi le relancer
+            depuis l'onglet Actions sans créer de nouveau commit.
+          </p>
+          <p>
+            J'ai regroupé les exécutions dans <code>portfolio-production</code> pour éviter deux
+            transferts simultanés. Avec <code>cancel-in-progress: false</code>, un nouveau push
+            laisse le déploiement en cours se terminer.
+          </p>
+        </section>
+
+        <section class="detail-projet-section" aria-labelledby="workflow">
+          <p class="detail-projet-section-label">GitHub Actions</p>
+          <h2 id="workflow">Les trois étapes du job <code>deploy</code></h2>
+          <div class="cicd-workflow">
+            <div>
+              <h3>Récupération du code</h3>
+              <p>
+                GitHub lance le job sur une machine Ubuntu (<code>ubuntu-latest</code>).
+                L'action <code>actions/checkout@v6</code> y récupère le code du dépôt.
+                Je limite les permissions du jeton GitHub à la lecture du contenu avec <code>contents: read</code>.
+              </p>
+              <h3>Vérification des fichiers</h3>
+              <p>
+                Dans <code>public/</code>, la commande <code>test -f</code> vérifie la présence de
+                <code>index.html</code>, <code>.htaccess</code>, <code>robots.txt</code> et
+                <code>sitemap.xml</code>. Si un fichier manque, le job s'arrête avant l'envoi.
+              </p>
+              <h3>Transfert sur OVH</h3>
+              <p>
+                <code>easySFTP</code> transfère le contenu de <code>public/</code> vers <code>./www/</code>
+                en SFTP sur le port 22. J'ai choisi le mode <code>overlay</code> pour ajouter ou remplacer les fichiers
+                en conservant les autres sur le serveur. Si je retire une ancienne page du dépôt,
+                je dois donc aussi la supprimer sur OVH.
+              </p>
+              <p>
+                Je stocke l'adresse du serveur, l'identifiant et le mot de passe dans les secrets
+                GitHub Actions du dépôt. Un quatrième secret contient l'empreinte de la clé d'hôte
+                SSH, qui permet de vérifier l'identité du serveur.
+              </p>
+            </div>
+            <figure class="cicd-code">
+              <figcaption id="fichier-yaml">.github/workflows/deploy.yml</figcaption>
+              <pre tabindex="0" role="region" aria-labelledby="fichier-yaml"><code><span class="yaml-cle">steps:</span>
+  - <span class="yaml-cle">name:</span> Recuperation du code
+    <span class="yaml-cle">uses:</span> <span class="yaml-valeur">actions/checkout@v6</span>
+
+  - <span class="yaml-cle">name:</span> Verification des fichiers publics
+    <span class="yaml-cle">working-directory:</span> <span class="yaml-valeur">public</span>
+    <span class="yaml-cle">run:</span> |
+      <span class="yaml-commentaire"># Chaque fichier doit être présent.</span>
+      test -f index.html
+      test -f .htaccess
+      test -f robots.txt
+      test -f sitemap.xml
+
+  - <span class="yaml-cle">name:</span> Deploiement SFTP automatique sur OVH
+    <span class="yaml-cle">uses:</span> <span class="yaml-valeur">eiserv/easySFTP@v3.8.6</span>
+    <span class="yaml-cle">with:</span>
+      <span class="yaml-commentaire"># GitHub fournit les secrets à l'exécution.</span>
+      <span class="yaml-cle">host:</span> <span class="yaml-valeur">${{ secrets.OVH_HOST }}</span>
+      <span class="yaml-cle">port:</span> <span class="yaml-valeur">22</span>
+      <span class="yaml-cle">username:</span> <span class="yaml-valeur">${{ secrets.OVH_USERNAME }}</span>
+      <span class="yaml-cle">password:</span> <span class="yaml-valeur">${{ secrets.OVH_PASSWORD }}</span>
+      <span class="yaml-cle">host-key:</span> <span class="yaml-valeur">${{ secrets.OVH_SFTP_HOST_KEY }}</span>
+      <span class="yaml-cle">source:</span> <span class="yaml-valeur">./public/</span>
+      <span class="yaml-cle">target:</span> <span class="yaml-valeur">./www/</span>
+      <span class="yaml-cle">mode:</span> <span class="yaml-valeur">overlay</span></code></pre>
+            </figure>
+          </div>
+          <p>
+            La suite du fichier YAML précise les exclusions. J'écarte notamment les fichiers
+            <code>.env*</code>, les réglages de VS Code, les dossiers <code>node_modules/</code>
+            et les fichiers <code>README.md</code>.
+          </p>
+        </section>
+
+        <section class="detail-projet-section" aria-labelledby="comparaison">
+          <p class="detail-projet-section-label">Avant et après</p>
+          <h2 id="comparaison">Quand j'ajoute un projet</h2>
+          <dl class="cicd-comparaison">
+            <div>
+              <dt>Avec FileZilla</dt>
+              <dd>Je devais retrouver la page, les captures et les feuilles de style modifiées, puis les envoyer dans les bons dossiers sur OVH. Je pouvais facilement oublier une image.</dd>
+            </div>
+            <div>
+              <dt>Avec GitHub Actions</dt>
+              <dd>Je vérifie mes changements dans Git avant de les envoyer. Je n'ai plus à refaire la sélection dans FileZilla et je peux retrouver le résultat du déploiement à partir du commit.</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="detail-projet-section" aria-labelledby="apprentissage">
+          <p class="detail-projet-section-label">Ce que j'ai appris</p>
+          <h2 id="apprentissage">Pourquoi mon premier déploiement a échoué</h2>
+          <p>
+            Pour mon premier essai, j'avais configuré un transfert FTPS sur le port 21.
+            En lisant les logs de GitHub Actions, j'ai vu que la vérification d'<code>index.html</code>
+            avait réussi. C'est à la connexion au serveur que j'ai obtenu le message
+            <samp lang="en">500 This security scheme is not implemented</samp>.
+          </p>
+          <p>
+            J'ai remplacé l'action FTP par <code>easySFTP</code> et ajouté l'empreinte de la clé
+            d'hôte dans les secrets. Le déploiement suivant a réussi. C'est là que j'ai compris
+            la différence entre FTPS, qui utilise TLS pour sécuriser FTP, et SFTP, qui passe par SSH.
+          </p>
+          <p>
+            En réorganisant le dépôt, j'ai ensuite appris à distinguer le dossier où s'exécutent
+            mes commandes (<code>working-directory</code>) de celui que l'action doit envoyer
+            (<code>source</code>). J'ai dû modifier les deux dans le YAML quand j'ai déplacé le site dans <code>public/</code>.
+          </p>
+        </section>
+
+        <section class="detail-projet-section" aria-labelledby="captures">
+          <p class="detail-projet-section-label">Captures d'écran</p>
+          <h2 id="captures">Mes déploiements dans GitHub Actions</h2>
+          <div class="detail-projet-galerie cicd-galerie">
+            <figure>
+              <a class="detail-projet-image-link" href="assets/projects/cicd/historique.png" data-agrandir aria-label="Agrandir l'historique des déploiements">
+                <img src="assets/projects/cicd/historique.png" alt="Sur main, le premier essai a échoué et les quatre suivants ont réussi." width="2880" height="1402" loading="lazy" decoding="async" />
+              </a>
+              <figcaption>Historique de mes premiers déploiements sur main</figcaption>
+            </figure>
+            <figure>
+              <a class="detail-projet-image-link" href="assets/projects/cicd/execution-reussie.png" data-agrandir aria-label="Agrandir le résumé de l'exécution réussie">
+                <img src="assets/projects/cicd/execution-reussie.png" alt="L'exécution n° 5 liée à la mise à jour de mon CV affiche le statut Success." width="2080" height="976" loading="lazy" decoding="async" />
+              </a>
+              <figcaption>Mise en ligne de mon CV après le push du commit 434d4ec</figcaption>
+            </figure>
+            <figure>
+              <a class="detail-projet-image-link" href="assets/projects/cicd/etapes.png" data-agrandir aria-label="Agrandir les étapes du job deploy">
+                <img src="assets/projects/cicd/etapes.png" alt="Le job deploy a récupéré le code, vérifié les fichiers publics et terminé le transfert SFTP." width="1528" height="856" loading="lazy" decoding="async" />
+              </a>
+              <figcaption>Détail des étapes de l'exécution n° 5</figcaption>
+            </figure>
+            <figure class="cicd-fichier">
+              <a class="detail-projet-image-link" href="assets/projects/cicd/workflow.png" data-agrandir aria-label="Agrandir le fichier deploy.yml complet">
+                <img src="assets/projects/cicd/workflow.png" alt="Fichier deploy.yml dans GitHub, des déclencheurs jusqu'à la liste des exclusions du transfert." width="1458" height="2612" loading="lazy" decoding="async" />
+              </a>
+              <figcaption>Configuration complète de mon workflow</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="detail-projet-section" aria-labelledby="suite">
+          <p class="detail-projet-section-label">Améliorations futures</p>
+          <h2 id="suite">Les contrôles que j'aimerais ajouter</h2>
+          <p>
+            Je voudrais d'abord valider le HTML et détecter les liens cassés avant le transfert.
+            J'aimerais aussi tester automatiquement les filtres de la section WORK et le changement
+            de thème, puis utiliser Lighthouse pour repérer les problèmes d'accessibilité et de performance.
+          </p>
+          <p>
+            Aujourd'hui, le workflow s'arrête une fois les fichiers transférés. Pour vérifier que
+            le site répond bien après la mise en ligne, je pourrais envoyer une requête HTTP à la
+            page d'accueil et contrôler qu'elle renvoie le contenu attendu.
+          </p>
+        </section>
+      </article>
+      <div class="visionneuse-image" role="dialog" aria-modal="true" aria-labelledby="visionneuse-caption" hidden>
+        <button class="visionneuse-fermer" type="button" aria-label="Fermer l'image agrandie"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+        <img alt="" />
+        <p id="visionneuse-caption"></p>
+        <a class="visionneuse-original" href="assets/projects/cicd/historique.png" target="_blank" rel="noopener noreferrer">Ouvrir en taille réelle</a>
+      </div>
+    </main>
+
+    <footer>
+      <p class="ligne-pied"><span>&copy; <span id="year">2026</span> Mathieu Morin</span><span class="separateur-pied">/</span><span>Déploiement continu</span></p>
+      <a class="retour-haut" href="#contenu" aria-label="Remonter en haut de la page"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>
+    </footer>
+  </body>
+</html>

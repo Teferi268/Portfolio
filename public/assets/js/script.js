@@ -119,6 +119,12 @@ const initialiserFiltres = () => {
   const actualiserProjets = () => {
     let visibles = 0;
 
+    filtres.forEach((filtre) => {
+      const actif = filtre.dataset.filter === categorieActive.valeur;
+      filtre.classList.toggle("actif", actif);
+      filtre.setAttribute("aria-pressed", String(actif));
+    });
+
     projets.forEach((projet) => {
       const garde = categorieActive.valeur === "tous" || projet.dataset.cat === categorieActive.valeur;
       projet.classList.toggle("masque", !garde);
@@ -131,7 +137,6 @@ const initialiserFiltres = () => {
   filtres.forEach((filtre) => {
     filtre.addEventListener("click", () => {
       categorieActive.valeur = filtre.dataset.filter;
-      filtres.forEach((autre) => autre.classList.toggle("actif", autre === filtre));
       actualiserProjets();
     });
   });
@@ -245,6 +250,7 @@ const initialiserVisionneuseImages = () => {
   const grandeImage = visionneuse.querySelector("img");
   const legende = visionneuse.querySelector("p");
   const boutonFermer = visionneuse.querySelector(".visionneuse-fermer");
+  const lienOriginal = visionneuse.querySelector(".visionneuse-original");
   let positionDefilement = 0;
   let lienActif = null;
 
@@ -257,12 +263,14 @@ const initialiserVisionneuseImages = () => {
 
   document.querySelectorAll(".detail-projet-image-link[data-agrandir]").forEach((lien) => {
     lien.addEventListener("click", (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       positionDefilement = window.scrollY;
       lienActif = lien;
       const image = lien.querySelector("img");
       grandeImage.src = lien.href;
       grandeImage.alt = image.alt;
+      if (lienOriginal) lienOriginal.href = lien.href;
       legende.textContent = lien.closest("figure").querySelector("figcaption").textContent;
       document.documentElement.classList.add("visionneuse-ouverte");
       visionneuse.hidden = false;
@@ -283,7 +291,8 @@ const initialiserVisionneuseImages = () => {
       fermerVisionneuse();
     } else if (event.key === "Tab") {
       event.preventDefault();
-      boutonFermer.focus({ preventScroll: true });
+      const cible = lienOriginal && document.activeElement === boutonFermer ? lienOriginal : boutonFermer;
+      cible.focus({ preventScroll: true });
     }
   });
 };

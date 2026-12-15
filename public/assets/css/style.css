@@ -1501,7 +1501,8 @@ header.menu-ouvert .bouton-menu .ferme{
 	padding: 8px;
 	background: #fff;
 }
-.projet-apercu-reseau img{
+.projet-apercu-reseau img,
+.projet-apercu-cicd img{
 	display: block;
 	width: 100%;
 	height: 100%;
@@ -1874,6 +1875,229 @@ header.menu-ouvert .bouton-menu .ferme{
 	width: calc(100% + 28px);
 	margin-top: auto;
 }
+/* Déploiement continu */
+.page-cicd,
+.projet-cicd .liens-projet,
+.filtres{
+	--accent: color-mix(in srgb, var(--grad-b) 88%, var(--ink));
+}
+.projet-apercu-cicd{
+	background: #0D1117;
+}
+.page-cicd .detail-projet-entete h1.titre{
+	font-size: clamp(26px, 5vw, 58px);
+	text-wrap: balance;
+}
+.page-cicd h2{
+	text-wrap: balance;
+}
+.page-cicd code,
+.projet-cicd code,
+.page-cicd samp{
+	font-family: var(--mono);
+}
+.page-cicd :not(pre) > code,
+.page-cicd samp{
+	font-size: 0.92em;
+	color: var(--ink);
+	overflow-wrap: anywhere;
+}
+.cicd-schema{
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	margin: 26px 0;
+	padding: 0;
+	list-style: none;
+	font-size: 14px;
+	line-height: 1.6;
+	color: var(--muted);
+}
+.cicd-schema li{
+	position: relative;
+	padding: 26px 6px 0;
+	text-align: center;
+}
+.cicd-schema li::before,
+.cicd-schema li:not(:last-child)::after{
+	content: "";
+	position: absolute;
+	left: 50%;
+}
+.cicd-schema li::before{
+	top: 0;
+	width: 14px;
+	height: 14px;
+	transform: translateX(-50%);
+	background: var(--surface);
+	border: 3px solid var(--accent);
+	border-radius: 50%;
+}
+.cicd-schema li:last-child::before{
+	background: var(--ok-dot);
+	border-color: var(--ok-dot);
+}
+.cicd-schema li:not(:last-child)::after{
+	top: 6px;
+	margin-left: 7px;
+	width: calc(100% - 14px);
+	height: 2px;
+	background: var(--accent);
+}
+.cicd-schema strong,
+.cicd-workflow h3,
+.cicd-comparaison dt{
+	display: block;
+	color: var(--ink);
+	font-size: 18px;
+	font-weight: 700;
+}
+.cicd-workflow{
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(460px, 1.15fr);
+	gap: 36px;
+	align-items: start;
+	margin-top: 24px;
+}
+.cicd-workflow h3{
+	margin: 24px 0 6px;
+}
+.cicd-workflow h3:first-child{
+	margin-top: 0;
+}
+.cicd-workflow p,
+.cicd-comparaison dd{
+	margin: 0;
+	color: var(--muted);
+	font-size: 15px;
+	line-height: 1.75;
+}
+.cicd-workflow p + p{
+	margin-top: 12px;
+}
+.cicd-code{
+	min-width: 0;
+	margin: 0;
+	background: var(--surface);
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	font: 13px/1.65 var(--mono);
+}
+.cicd-code figcaption{
+	padding: 12px 18px;
+	color: var(--muted);
+	border-bottom: 1px solid var(--line);
+	overflow-wrap: anywhere;
+}
+.cicd-code pre{
+	margin: 0;
+	padding: 16px 18px;
+	overflow-x: auto;
+	font: inherit;
+}
+.yaml-cle{
+	color: var(--accent);
+}
+.yaml-valeur{
+	color: #176444;
+}
+.mode-sombre .yaml-valeur{
+	color: var(--ok-text);
+}
+.yaml-commentaire{
+	color: var(--muted);
+	font-style: italic;
+}
+.cicd-comparaison{
+	margin: 22px 0 0;
+}
+.cicd-comparaison > div{
+	display: grid;
+	grid-template-columns: minmax(190px, 1fr) 3fr;
+	gap: 20px;
+	padding: 16px 0;
+	border-top: 1px solid var(--line);
+}
+.cicd-comparaison > div:last-child{
+	border-bottom: 1px solid var(--line);
+}
+.cicd-galerie figure{
+	display: flex;
+	flex-direction: column;
+}
+.cicd-galerie .detail-projet-image-link{
+	flex: 1;
+	display: grid;
+	align-items: center;
+	background: #0D1117;
+}
+.cicd-galerie .detail-projet-image-link:focus-visible{
+	outline-offset: -3px;
+}
+.cicd-galerie figure img{
+	height: auto;
+}
+.page-cicd .visionneuse-image img{
+	max-height: min(78vh, 100dvh - 146px);
+}
+.visionneuse-original{
+	margin-top: 8px;
+	padding: 9px;
+	color: #fff;
+	outline-color: #fff;
+	font: 13px var(--mono);
+	text-underline-offset: 3px;
+}
+@media (min-width: 721px){
+	.cicd-galerie{
+		grid-template-columns: minmax(0, 1.07fr) minmax(0, 1fr);
+	}
+	.cicd-fichier{
+		grid-column: 2;
+		grid-row: 1 / span 3;
+	}
+}
+@media (max-width: 900px){
+	.cicd-workflow{
+		grid-template-columns: minmax(0, 1fr);
+		gap: 20px;
+	}
+}
+@media (max-width: 720px){
+	.page-cicd .detail-projet-entete h1.titre{
+		font-size: clamp(24px, 6.5vw, 36px);
+	}
+	.cicd-schema{
+		grid-template-columns: 1fr;
+	}
+	.cicd-schema li{
+		padding: 0 0 20px 30px;
+		text-align: left;
+	}
+	.cicd-schema li:last-child{
+		padding-bottom: 0;
+	}
+	.cicd-schema li::before{
+		top: 7px;
+		left: 7px;
+	}
+	.cicd-schema li:not(:last-child)::after{
+		top: 21px;
+		left: 6px;
+		margin-left: 0;
+		width: 2px;
+		height: calc(100% - 14px);
+	}
+	.cicd-comparaison > div{
+		grid-template-columns: 1fr;
+		gap: 6px;
+	}
+}
+@media (max-width: 359px){
+	.page-cicd .detail-projet-entete h1.titre{
+		font-weight: 750;
+	}
+}
+
 .aucun-resultat{
 	font-family: var(--mono);
 	color: var(--muted);

@@ -5,6 +5,7 @@ Portfolio personnel consacré à l’administration système, à l’infrastruct
 ## Projets présentés
 
 - **Homelab TrueNAS** — stockage ZFS, sauvegardes, services auto-hébergés et accès distant via Tailscale.
+- **[Automatisation du déploiement de mon portfolio](public/cicd.html)** - publication sur OVH en SFTP avec GitHub Actions.
 - **Architecture Réseau & Services** — maquette d’un réseau d’entreprise sous Cisco Packet Tracer, avec segmentation VLAN, adressage VLSM, routage inter-VLAN et services DHCP et DNS.
 - **Agria** — application mobile de suivi des cultures avec cartographie des parcelles, météo et diagnostic guidé.
 - **TodoLink** — application web de gestion et de suivi des tâches.
@@ -31,6 +32,7 @@ Avec PHP, `php -S 127.0.0.1:8000 -t public` lance aussi un serveur local. Les re
 ├── public/                       # Racine du site web
 │   ├── index.html                # Accueil, parcours, projets et contact
 │   ├── agria.html
+│   ├── cicd.html
 │   ├── reseau.html
 │   ├── todolink.html
 │   ├── assets/
