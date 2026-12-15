@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Homelab TrueNAS et services auto-hébergés - Mathieu Morin</title>
+    <meta name="description" content="Du cahier des charges au montage de mon serveur TrueNAS, je détaille mes choix de matériel, le stockage ZFS, les services hébergés et les premiers tests." />
+    <meta name="author" content="Mathieu Morin" />
+    <meta name="theme-color" content="#F1F3F5" />
+    <link rel="canonical" href="https://mathieu-morin-dev.fr/truenas.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Mon homelab TrueNAS - Mathieu Morin" />
+    <meta property="og:description" content="Comment j'ai choisi les composants, assemblé mon NAS et configuré TrueNAS pour stocker mes fichiers et héberger mes applications." />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:url" content="https://mathieu-morin-dev.fr/truenas.html" />
+    <meta property="og:image" content="https://mathieu-morin-dev.fr/assets/projects/nas/homelab-schema.png" />
+    <meta property="og:image:alt" content="Schéma de mon homelab TrueNAS, du réseau local aux sauvegardes" />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400..800&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <link rel="stylesheet" href="assets/css/style.css?v=20261215-materiel" />
+    <script src="assets/js/script.js?v=20261215-truenas" defer></script>
+  </head>
+  <body>
+    <script>
+      (() => {
+        const theme = localStorage.getItem("theme");
+        const dark = theme ? theme === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.body.classList.toggle("mode-sombre", dark);
+      })();
+    </script>
+    <a class="lien-rapide" href="#contenu">Aller au contenu</a>
+    <header>
+      <a class="chemin" href="index.html#WORK">@mathieu-morin-dev/WORK</a>
+      <nav class="menu" id="menu" aria-label="Navigation principale">
+        <a class="lien-navigation" href="index.html#ABOUT">ABOUT</a>
+        <a class="lien-navigation" href="index.html#WORK">WORK</a>
+        <a class="lien-navigation" href="index.html#CONTACT">CONTACT</a>
+      </nav>
+      <div class="actions-header">
+        <button class="bouton-theme" id="theme-btn" type="button" aria-label="Activer le mode sombre" aria-pressed="false">
+          <i class="fa-solid fa-sun soleil" aria-hidden="true"></i>
+          <i class="fa-solid fa-moon lune" aria-hidden="true"></i>
+        </button>
+        <button class="bouton-menu" id="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu">
+          <i class="fa-solid fa-bars ouvert" aria-hidden="true"></i>
+          <i class="fa-solid fa-xmark ferme" aria-hidden="true"></i>
+        </button>
+      </div>
+    </header>
+
+    <main class="page-detail-projet page-truenas" id="contenu">
+      <a class="retour-projets" href="index.html#WORK"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Retour aux projets</a>
+      <article>
+        <div class="detail-projet-entete truenas-entete">
+          <div>
+            <h1 class="titre">Homelab TrueNAS</h1>
+            <p class="detail-projet-description">
+              J'ai conçu et assemblé mon propre serveur pour stocker mes fichiers et
+              héberger mes applications. Depuis 2025, je l'administre chez moi sous TrueNAS.
+            </p>
+            <div class="detail-projet-actions">
+              <a class="action-principale" href="#materiel">Choix du matériel</a>
+              <a href="#incidents">Incidents résolus</a>
+              <a href="#galerie">Aperçus</a>
+            </div>
+            <ul class="technologies detail-projet-technologies" aria-label="Technologies utilisées">
+              <li>TrueNAS Community</li>
+              <li>Linux</li>
+              <li>ZFS</li>
+              <li>SMB</li>
+              <li>Tailscale</li>
+            </ul>
+          </div>
+          <figure class="truenas-schema">
+            <a class="detail-projet-image-link" href="assets/projects/nas/homelab-schema.png" data-agrandir aria-label="Agrandir le schéma de mon homelab">
+              <img src="assets/projects/nas/homelab-schema.png" width="1216" height="768" alt="Le réseau local et Tailscale donnent accès au serveur TrueNAS, qui héberge mes services et gère le stockage ZFS et les sauvegardes." />
+            </a>
+            <figcaption>Architecture de mon homelab</figcaption>
+          </figure>
+        </div>
+
+        <section class="detail-projet-section" aria-labelledby="besoins">
+          <p class="detail-projet-section-label">Cahier des charges</p>
+          <h2 id="besoins">Ce que j'attendais de mon NAS</h2>
+          <p>
+            Je voulais pouvoir éteindre mon PC sans couper l'accès à ma médiathèque ou
+            arrêter mon serveur Minecraft. J'ai donc choisi de réunir ces services sur
+            une machine dédiée, accessible depuis les autres appareils de la maison.
+          </p>
+          <p>
+            Mes photos et mes documents devaient être sauvegardés automatiquement et
+            rester accessibles à distance. Sur le réseau local, je visais une liaison
+            Ethernet à 1&nbsp;Gbit/s pour les transferts de fichiers.
+          </p>
+        </section>
+
+        <section class="detail-projet-section" aria-labelledby="materiel">
+          <p class="detail-projet-section-label">Recherche et choix du matériel</p>
+          <h2 id="materiel">Pourquoi associer un SSD et des disques durs&nbsp;?</h2>
+          <p>
+            Avec Jellyfin, je voulais parcourir rapidement le catalogue tout en gardant
+            assez de place pour mes vidéos. Pour limiter le budget, j'ai réservé le SSD
+            aux applications et choisi des disques durs pour les fichiers volumineux.
+          </p>
+          <table class="truenas-materiel" aria-labelledby="materiel">
+            <thead>
+              <tr>
+                <th scope="col">Matériel</th>
+                <th scope="col">Ce qui a guidé mon choix</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">SSD</th>
+                <td>Je voulais que mes applications puissent lire et écrire rapidement de petits fichiers.</td>
+              </tr>
+              <tr>
+                <th scope="row">Disques durs</th>
+                <td>Pour mes photos et mes vidéos, j'ai privilégié la capacité de stockage et le coût par téraoctet.</td>
+              </tr>
+              <tr>
+                <th scope="row">Carte mère</th>
+                <td>Il me fallait assez de ports SATA pour raccorder tous mes disques.</td>
+              </tr>
+              <tr>
+                <th scope="row">Ethernet</th>
+                <td>J'ai privilégié une liaison filaire entre le NAS et ma box pour stabiliser le débit des transferts.</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>
+            Si j'ajoute un disque, je devrai vérifier qu'il reste une place dans le boîtier,
+            un port SATA libre et un connecteur d'alimentation disponible.
+          </p>
+        </section>
+
+        <section class="detail-projet-section" aria-labelledby="assemblage">
+          <p class="detail-projet-section-label">Assemblage et premiers tests</p>
+          <h2 id="assemblage">Du câblage au premier démarrage</h2>
+          <p>
+            J'ai fixé les disques dans le boîtier, raccordé les câbles SATA à la carte mère
+            et branché l'alimentation de chaque disque. Après l'installation de TrueNAS
+            Community, j'ai vérifié que tous les disques apparaissaient dans l'interface.
+          </p>
+          <p>
+            En regroupant les disques dans un pool ZFS, j'ai rencontré une erreur
+            d'entrée-sortie. Pour en chercher la cause, j'ai consulté les données SMART
+            sur l'état des disques, puis vérifié les câbles SATA et le contrôleur.
+          </p>
+        </section>
+
+        <section class="detail-projet-section" aria-labelledby="stockage">
+          <p class="detail-projet-section-label">Configuration de TrueNAS</p>
+          <h2 id="stockage">Du disque au partage réseau</h2>
+          <p>
+            Dans mes pools ZFS, j'ai créé des espaces de stockage séparés, les <em>datasets</em>.
+            Je peux ainsi gérer les permissions et les snapshots de chacun selon son usage,
+            puis partager les dossiers dont j'ai besoin sur le réseau avec SMB.
+          </p>
+          <h3>Qui accède à mes fichiers ?</h3>
+          <p>
+            Quand j'ouvre une vidéo depuis un partage SMB sur mon ordinateur, TrueNAS vérifie
+            les droits de mon compte. Si je lance la même vidéo dans Jellyfin, c'est le compte
+            du service qui doit pouvoir lire le fichier. Une vidéo peut donc être accessible
+            depuis mon ordinateur et rester invisible dans ma médiathèque.
+          </p>
+          <p>
+            Je règle ces permissions par utilisateur et par groupe avec les listes de contrôle
+            d'accès (ACL). Quand je suis à l'extérieur, je passe par Tailscale pour administrer
+            le NAS tout en limitant les services exposés sur Internet.
+          </p>
+          <h3>Comment je protège mes données</h3>
+          <p>
+            Si je modifie un fichier par erreur, un snapshot ZFS peut me permettre de retrouver
+            sa version précédente. Comme les snapshots dépendent du pool qui contient les données,
+            j'ai aussi automatisé mes sauvegardes. Je surveille l'état des disques et l'espace
+            disponible, ainsi que l'utilisation du processeur et de la mémoire par les services.
+          </p>
+        </section>
+
+        <section class="detail-projet-section" aria-labelledby="services">
+          <p class="detail-projet-section-label">Auto-hébergement</p>
+          <h2 id="services">Les services que j'héberge</h2>
+          <div class="detail-projet-fonctionnalites truenas-services">
+            <article>
+              <img src="assets/projects/nas/jellyfin.webp" alt="" width="40" height="40" loading="lazy" decoding="async" />
+              <div>
+                <h3>Jellyfin</h3>
+                <p>Je consulte ma médiathèque depuis mes appareils en gardant les fichiers sur le NAS.</p>
+              </div>
+            </article>
+            <article>
+              <img src="assets/projects/nas/immich.png" alt="" width="40" height="40" loading="lazy" decoding="async" />
+              <div>
+                <h3>Immich</h3>
+                <p>Je regroupe et parcours mes photos dans une bibliothèque que j'héberge chez moi.</p>
+              </div>
+            </article>
+            <article>
+              <img src="assets/projects/nas/crafty.png" alt="" width="40" height="40" loading="lazy" decoding="async" />
+              <div>
+                <h3>Crafty et Minecraft</h3>
+                <p>J'utilise l'interface de Crafty pour administrer mes serveurs Minecraft Vanilla et Fabric.</p>
+              </div>
+            </article>
+            <article>
+              <img src="assets/projects/nas/nginx.jpg" alt="" width="40" height="40" loading="lazy" decoding="async" />
+              <div>
+                <h3>Nginx</h3>
+                <p>Je configure Nginx pour héberger des pages et des services web sur mon réseau personnel.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="detail-projet-section" aria-labelledby="incidents">
+          <p class="detail-projet-section-label">Incidents résolus</p>
+          <h2 id="incidents">Deux problèmes rencontrés en service</h2>
+          <h3>Des fichiers invisibles dans Immich et Crafty</h3>
+          <p>
+            Immich ne pouvait pas lire certaines photos et Crafty n'accédait pas à ses dossiers.
+            J'ai vérifié les chemins montés dans les conteneurs, puis comparé les identifiants
+            d'utilisateur et de groupe (UID et GID) des applications avec les droits sur le NAS.
+            Après avoir corrigé les permissions, j'ai testé l'accès depuis les services concernés.
+          </p>
+          <h3>Les transferts étaient plus lents que prévu</h3>
+          <p>
+            Pendant une copie via SMB, j'ai constaté que la liaison Ethernet fonctionnait
+            à 100&nbsp;Mbit/s alors que je visais 1&nbsp;Gbit/s. J'ai vérifié le câble, les ports
+            et les paramètres de négociation du lien, puis refait un test de débit après
+            avoir ajusté la configuration.
+          </p>
+        </section>
+
+        <section class="detail-projet-section" aria-labelledby="galerie">
+          <p class="detail-projet-section-label">Supervision et accès distant</p>
+          <h2 id="galerie">Aperçus de mon serveur</h2>
+          <p>
+            J'ai masqué les noms et les adresses de mes appareils. Ces vues reconstituées
+            utilisent des valeurs d'exemple pour illustrer ce que je surveille.
+          </p>
+          <div class="detail-projet-galerie truenas-galerie">
+            <figure>
+              <a class="detail-projet-image-link" href="assets/projects/nas/nas-truenas.png" data-agrandir aria-label="Agrandir l'aperçu du stockage">
+                <img src="assets/projects/nas/nas-truenas.png" alt="Vue illustrative de l'espace utilisé et de l'état des disques du NAS" width="1989" height="791" loading="lazy" decoding="async" />
+              </a>
+              <figcaption>Capacité de stockage et état des disques</figcaption>
+            </figure>
+            <figure>
+              <a class="detail-projet-image-link" href="assets/projects/nas/services-homelab.svg" data-agrandir aria-label="Agrandir la liste des applications TrueNAS">
+                <img src="assets/projects/nas/services-homelab.svg" alt="Liste reconstituée des applications avec leur état et leur consommation de ressources" width="1124" height="566" loading="lazy" decoding="async" />
+              </a>
+              <figcaption>Suivi des applications dans TrueNAS</figcaption>
+            </figure>
+            <figure>
+              <a class="detail-projet-image-link" href="assets/projects/nas/tailscale-acces-distant.png" data-agrandir aria-label="Agrandir l'aperçu des connexions à distance">
+                <img src="assets/projects/nas/tailscale-acces-distant.png" alt="Liste anonymisée des appareils connectés et hors ligne dans Tailscale" width="2086" height="754" loading="lazy" decoding="async" />
+              </a>
+              <figcaption>Connexions à distance avec Tailscale</figcaption>
+            </figure>
+            <figure>
+              <a class="detail-projet-image-link" href="assets/projects/nas/truenas-dashboard.png" data-agrandir aria-label="Agrandir le tableau de bord du NAS">
+                <img src="assets/projects/nas/truenas-dashboard.png" alt="Tableau de bord illustrant la charge du serveur, les services et les dernières opérations de maintenance" width="1975" height="1101" loading="lazy" decoding="async" />
+              </a>
+              <figcaption>État du système et activité récente</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="detail-projet-section" aria-labelledby="bilan">
+          <p class="detail-projet-section-label">Bilan et évolutions</p>
+          <h2 id="bilan">Ce que je retiens du projet</h2>
+          <p>
+            En montant le serveur moi-même, j'ai appris à suivre le trajet d'un fichier
+            depuis le disque jusqu'à l'appareil qui le lit. Quand un transfert ralentit,
+            je peux tester séparément la liaison réseau et le stockage. Si le fichier
+            manque dans une application, je vérifie d'abord son chemin et ses droits d'accès.
+          </p>
+          <h3>Deux pistes pour la suite</h3>
+          <p>
+            J'aimerais documenter la restauration d'un monde Minecraft à partir d'une
+            sauvegarde et le relancer dans un environnement de test. Je pourrais ainsi
+            vérifier que la partie reprend au bon endroit sans toucher au serveur en service.
+          </p>
+          <p>
+            Je pourrais aussi mesurer la consommation du NAS à la prise, au repos et
+            pendant une partie, pour estimer ce qu'il me coûte en électricité sur un an.
+          </p>
+        </section>
+      </article>
+      <div class="visionneuse-image" role="dialog" aria-modal="true" aria-labelledby="visionneuse-caption" hidden>
+        <button class="visionneuse-fermer" type="button" aria-label="Fermer l'image agrandie"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+        <img alt="" />
+        <p id="visionneuse-caption"></p>
+        <a class="visionneuse-original" href="assets/projects/nas/homelab-schema.png" target="_blank" rel="noopener noreferrer">Ouvrir en taille réelle</a>
+      </div>
+    </main>
+
+    <footer>
+      <p class="ligne-pied"><span>&copy; <span id="year">2026</span> Mathieu Morin</span><span class="separateur-pied">/</span><span>Homelab TrueNAS</span></p>
+      <a class="retour-haut" href="#contenu" aria-label="Remonter en haut de la page"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>
+    </footer>
+  </body>
+</html>

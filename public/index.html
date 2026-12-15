@@ -32,8 +32,8 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
     />
-    <link rel="stylesheet" href="assets/css/style.css?v=20261215-cicd" />
-    <script src="assets/js/script.js?v=20261215-cicd" defer></script>
+    <link rel="stylesheet" href="assets/css/style.css?v=20261215-homelab" />
+    <script src="assets/js/script.js?v=20261215-truenas" defer></script>
   </head>
 
   
@@ -109,7 +109,7 @@
 
         <p class="actualite">
           <span>En ce moment : j'administre un serveur TrueNAS et je construis des projets web en équipe</span>
-          <span class="date">[Decembre 2026]</span>
+          <span class="date">[Décembre 2026]</span>
         </p>
       </section>
 
@@ -117,22 +117,29 @@
       <section class="a-propos" id="ABOUT" aria-labelledby="about-title">
         <h2 class="titre" id="about-title">ABOUT ME</h2>
 
-        <!-- À personnaliser : le texte ci-dessous, les dates et les intitulés exacts -->
         <div class="grille-a-propos">
           <div class="texte-a-propos apparition">
             <p>
-              Je suis en deuxième année d'informatique à Sup de Vinci, à La Défense. Je m'intéresse
-              au DevOps et à l'administration système : faire tourner des services fiables, comprendre
-              le réseau et automatiser ce qui peut l'être.
+              Je recherche une <strong>alternance en DevOps ou en administration système
+              à partir d'octobre 2027</strong>. Je suis en deuxième année d'informatique
+              à Sup de Vinci, à La Défense.
             </p>
             <p>
-              J'administre un serveur personnel sous TrueNAS avec Jellyfin, un serveur Minecraft,
-              des sites hébergés, des pools ZFS, des sauvegardes automatiques et de la supervision
-              des disques. C'est mon terrain d'expérimentation concret pour Linux, le stockage et le réseau.
+              Chez moi, j'ai monté un <a href="truenas.html">homelab sous TrueNAS</a> pour
+              centraliser mes fichiers et héberger des services que j'utilise au quotidien.
+              J'y gère mes photos avec Immich, ma médiathèque avec Jellyfin et un serveur
+              Minecraft avec Crafty. Quand certaines applications n'arrivaient pas à lire mes
+              fichiers, j'ai appris à identifier le compte Linux utilisé par chacune et à
+              corriger ses droits d'accès.
             </p>
             <p>
-              Je recherche un stage du 10 mai au 2 juillet 2027, idéalement en DevOps ou administration
-              système, avec la possibilité de poursuivre en alternance à partir d'octobre 2027.
+              J'ai aussi automatisé le déploiement de ce portfolio avec GitHub Actions.
+              J'aimerais maintenant rejoindre une équipe pour participer aux mises en production,
+              suivre l'état des services et apprendre à intervenir en cas d'incident.
+            </p>
+            <p>
+              Je cherche aussi un stage du 10 mai au 2 juillet 2027. Si l'occasion se présente,
+              j'aimerais poursuivre en alternance dans la même équipe.
             </p>
 
             <ul class="faits">
@@ -140,7 +147,7 @@
               <li><i class="fa-solid fa-server" aria-hidden="true"></i><span>Serveur personnel TrueNAS</span></li>
               <li><i class="fa-solid fa-code" aria-hidden="true"></i><span>Laravel, JavaScript, Firebase</span></li>
               <li><i class="fa-solid fa-language" aria-hidden="true"></i><span>Anglais C1 courant</span></li>
-              <li><i class="fa-solid fa-calendar-days" aria-hidden="true"></i><span>Stage : 10 mai - 2 juillet 2027</span></li>
+              <li><i class="fa-solid fa-calendar-days" aria-hidden="true"></i><span>Alternance dès octobre 2027</span></li>
             </ul>
           </div>
 
@@ -156,7 +163,7 @@
               <p class="sortie">étudiant, 2<sup>e</sup> année à Sup de Vinci</p>
               <p><span class="invite">mathieu@homelab:~$</span> cat objectif.txt</p>
               <p class="sortie">DevOps &amp; administration système</p>
-              <p><span class="invite">mathieu@homelab:~$</span> uptime</p>
+              <p><span class="invite">mathieu@homelab:~$</span> cat homelab.txt</p>
               <p class="sortie">TrueNAS / ZFS / sauvegardes automatiques</p>
               <p><span class="invite">mathieu@homelab:~$</span> <span class="curseur"></span></p>
             </div>
@@ -252,9 +259,14 @@
         <h3 class="sous-titre">Parcours</h3>
         <ol class="parcours">
           <li class="apparition">
-            <span class="periode">10 mai - 2 juillet 2027</span>
-            <h4>Stage recherché - DevOps &amp; administration système</h4>
-            <p>Stage de fin de deuxième année, avec l'objectif de poursuivre en alternance à partir d'octobre 2027.</p>
+            <span class="periode">À partir d'octobre 2027</span>
+            <h4>Alternance recherchée en DevOps ou en administration système</h4>
+            <p>En troisième année à Sup de Vinci, le rythme prévu est de deux semaines en entreprise et une semaine en formation.</p>
+          </li>
+          <li class="apparition">
+            <span class="periode">Du 10 mai au 2 juillet 2027</span>
+            <h4>Stage de fin de deuxième année</h4>
+            <p>Je recherche un stage pour participer à l'administration de serveurs et automatiser des tâches de maintenance.</p>
           </li>
           <li class="apparition">
             <span class="periode">depuis 2026</span>
@@ -263,8 +275,13 @@
           </li>
           <li class="apparition">
             <span class="periode">depuis 2025</span>
-            <h4>Serveur personnel auto-hébergé</h4>
-            <p>TrueNAS, Jellyfin, serveur Minecraft, hébergement web, stockage ZFS et sauvegardes automatiques.</p>
+            <h4>Mise en place et administration de mon homelab TrueNAS</h4>
+            <p>
+              J'ai installé TrueNAS sur une machine dédiée, organisé le stockage avec ZFS et
+              configuré les partages SMB. J'ai ensuite automatisé les sauvegardes et mis en place
+              l'accès à distance avec Tailscale. Aujourd'hui, je surveille l'état des disques et
+              j'assure la maintenance des services.
+            </p>
           </li>
           <li class="apparition">
             <span class="periode">2025</span>
@@ -291,260 +308,31 @@
           <button class="filtre" type="button" data-filter="web">Web</button>
         </div>
         <div class="liste-projets" id="projects">
-          <article class="projet projet-principal nas-projet apparition" data-cat="infra">
-            <div class="nas-presentation">
-              <div class="nas-contenu">
-                <div class="nas-en-tete">
-                  <div class="nas-titre">
-                    <span class="nas-icone"><i class="fa-solid fa-server" aria-hidden="true"></i></span>
-                    <div>
-                      <p class="nas-kicker">Projet personnel</p>
-                      <h3>NAS / Homelab TrueNAS</h3>
-                    </div>
-                  </div>
-                  <span class="nas-badge etat-projet termine"><span class="nas-point"></span> En production</span>
-                </div>
-
-                <p class="nas-intro">
-                  Je conçois et administre mon homelab TrueNAS pour centraliser mes données et auto-héberger
-                  plusieurs services.
-                </p>
-                <p class="nas-intro">
-                  Exemple concret : diagnostiquer les droits SMB/ACL d'un dataset pour rétablir l'accès attendu.
-                </p>
-                <button class="bouton-details-projet" type="button" data-details-toggle aria-expanded="false">
-                  <i class="fa-solid fa-arrow-down" aria-hidden="true"></i> En apprendre plus
-                </button>
-                <div class="nas-forces" aria-label="Points forts du projet NAS">
-                  <article>
-                    <span><i class="fa-solid fa-database" aria-hidden="true"></i></span>
-                    <h4>Stockage ZFS fiable</h4>
-                    <p>Données centralisées, snapshots et sauvegardes pour garantir l'intégrité et la disponibilité.</p>
-                  </article>
-                  <article>
-                    <span><i class="fa-solid fa-cube" aria-hidden="true"></i></span>
-                    <h4>Services auto-hébergés</h4>
-                    <p>Déploiement et administration de plusieurs services utilisés au quotidien.</p>
-                  </article>
-                  <article>
-                    <span><i class="fa-solid fa-lock" aria-hidden="true"></i></span>
-                    <h4>Accès distant sécurisé</h4>
-                    <p>Accès sécurisé à l'infrastructure depuis l'extérieur avec Tailscale et gestion des droits.</p>
-                  </article>
-                  <article>
-                    <span><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i></span>
-                    <h4>Résolution d'incidents</h4>
-                    <p>Diagnostic, dépannage et maintenance afin de conserver un environnement stable et disponible.</p>
-                  </article>
-                </div>
-              </div>
-
-              <aside class="nas-infos" aria-label="Schéma et résumé technique du projet NAS">
-                <figure class="nas-schema-apercu">
-                  <img src="assets/projects/nas/homelab-schema.png" alt="Schéma du homelab TrueNAS : réseau local et accès Tailscale, services auto-hébergés, stockage ZFS et sauvegardes" loading="lazy" decoding="async" />
-                  <figcaption>Vue d'ensemble du homelab</figcaption>
-                </figure>
-                <dl>
-                  <div>
-                    <dt>Rôle</dt>
-                    <dd>Conception, déploiement et administration système</dd>
-                  </div>
-                  <div>
-                    <dt>Stack</dt>
-                    <dd>TrueNAS, ZFS, Linux, SMB / ACL, containers</dd>
-                  </div>
-                  <div>
-                    <dt>Services</dt>
-                    <dd>Jellyfin, Immich, Minecraft, Nginx, web</dd>
-                  </div>
-                  <div>
-                    <dt>Priorités</dt>
-                    <dd>Droits, sauvegardes, accès distant</dd>
-                  </div>
-                </dl>
-
-                <div class="nas-separateur"></div>
-
-                <div class="nas-etat">
-                  <h4>État du projet</h4>
-                  <span class="nas-badge etat-projet termine"><span class="nas-point"></span> En production</span>
-                  <div class="nas-barre" aria-hidden="true"><span></span></div>
-                  <ul>
-                    <li><i class="fa-solid fa-check" aria-hidden="true"></i> Infrastructure en place</li>
-                    <li><i class="fa-solid fa-check" aria-hidden="true"></i> Services opérationnels</li>
-                    <li><i class="fa-solid fa-check" aria-hidden="true"></i> Utilisation quotidienne</li>
-                  </ul>
-                </div>
-              </aside>
+          <article class="projet apparition projet-truenas" data-cat="infra">
+            <div class="tete-projet">
+              <i class="fa-solid fa-server icone-projet" aria-hidden="true"></i>
+              <span class="etat-projet termine">En production</span>
             </div>
-
-            <section class="nas-details" aria-labelledby="nas-details-title" hidden>
-              <div class="nas-tabs-entete">
-                <h4 id="nas-details-title">Détails du projet</h4>
-                <div class="nas-tabs" role="tablist" aria-label="Navigation du projet NAS">
-                  <button id="nas-tab-realisations" class="actif" type="button" role="tab" aria-selected="true" aria-controls="nas-panel-realisations" data-nas-tab="realisations">Réalisations</button>
-                  <button id="nas-tab-environnement" type="button" role="tab" aria-selected="false" aria-controls="nas-panel-environnement" data-nas-tab="environnement">Environnement</button>
-                  <button id="nas-tab-services" type="button" role="tab" aria-selected="false" aria-controls="nas-panel-services" data-nas-tab="services">Services</button>
-                  <button id="nas-tab-incidents" type="button" role="tab" aria-selected="false" aria-controls="nas-panel-incidents" data-nas-tab="incidents">Incidents résolus</button>
-                  <button id="nas-tab-competences" type="button" role="tab" aria-selected="false" aria-controls="nas-panel-competences" data-nas-tab="competences">Compétences</button>
-                </div>
-              </div>
-
-              <div class="nas-panneaux">
-                <section id="nas-panel-realisations" class="nas-panneau actif" role="tabpanel" aria-labelledby="nas-tab-realisations" data-nas-panel="realisations">
-                  <div class="nas-panneau-intro">
-                    <h4>Principales réalisations</h4>
-                    <p>Ce que j'ai mis en place et ce que ce projet m'a permis d'apprendre.</p>
-                  </div>
-
-                  <div class="nas-realisations">
-                    <article class="nas-carte-realisation">
-                      <div class="nas-media image-chargee" data-nas-image="infrastructure" data-placeholder="Photo / capture du NAS à ajouter">
-                        <img src="assets/projects/nas/nas-truenas.png" alt="Capture Infrastructure TrueNAS" loading="lazy" decoding="async" />
-                      </div>
-                      <h5>Infrastructure TrueNAS</h5>
-                      <p>Installation et configuration de TrueNAS, création du stockage ZFS et administration de l'environnement.</p>
-                      <ul>
-                        <li><i class="fa-solid fa-check" aria-hidden="true"></i> Configuration TrueNAS</li>
-                        <li><i class="fa-solid fa-check" aria-hidden="true"></i> Stockage ZFS</li>
-                        <li><i class="fa-solid fa-check" aria-hidden="true"></i> Datasets et snapshots</li>
-                        <li><i class="fa-solid fa-check" aria-hidden="true"></i> Gestion des sauvegardes</li>
-                      </ul>
-                      <div class="nas-tags"><span>TrueNAS</span><span>ZFS</span><span>Stockage</span><span>Sauvegardes</span></div>
-                    </article>
-
-                    <article class="nas-carte-realisation">
-                      <div class="nas-media image-chargee" data-nas-image="services" data-placeholder="Capture des services auto-hébergés à ajouter">
-                        <img src="assets/projects/nas/services-homelab.svg" alt="Capture Services auto-hébergés" loading="lazy" decoding="async" />
-                      </div>
-                      <h5>Services auto-hébergés</h5>
-                      <p>Déploiement et administration de plusieurs services utilisés sur mon infrastructure personnelle.</p>
-                      <ul>
-                        <li><i class="fa-solid fa-check" aria-hidden="true"></i> Jellyfin</li>
-                        <li><i class="fa-solid fa-check" aria-hidden="true"></i> Immich</li>
-                        <li><i class="fa-solid fa-check" aria-hidden="true"></i> Serveur Minecraft / Crafty</li>
-                        <li><i class="fa-solid fa-check" aria-hidden="true"></i> Services web</li>
-                      </ul>
-                      <div class="nas-tags"><span>Jellyfin</span><span>Immich</span><span>Minecraft</span><span>Self-hosting</span></div>
-                    </article>
-
-                    <article class="nas-carte-realisation">
-                      <div class="nas-media image-chargee" data-nas-image="remoteAccess" data-placeholder="Capture Tailscale / accès distant à ajouter">
-                        <img src="assets/projects/nas/tailscale-acces-distant.png" alt="Capture Accès distant sécurisé" loading="lazy" decoding="async" />
-                      </div>
-                      <h5>Accès distant sécurisé</h5>
-                      <p>Mise en place d'un accès distant sécurisé permettant d'administrer le NAS hors du réseau local.</p>
-                      <ul>
-                        <li><i class="fa-solid fa-check" aria-hidden="true"></i> Accès distant via Tailscale</li>
-                        <li><i class="fa-solid fa-check" aria-hidden="true"></i> Administration hors réseau local</li>
-                        <li><i class="fa-solid fa-check" aria-hidden="true"></i> Gestion des accès</li>
-                        <li><i class="fa-solid fa-check" aria-hidden="true"></i> Diagnostic réseau</li>
-                      </ul>
-                      <div class="nas-tags"><span>Tailscale</span><span>Réseau</span><span>Sécurité</span><span>Accès distant</span></div>
-                    </article>
-
-                    <article class="nas-carte-realisation">
-                      <div class="nas-media image-chargee" data-nas-image="monitoring" data-placeholder="Capture supervision / état du NAS à ajouter">
-                        <img src="assets/projects/nas/truenas-dashboard.png" alt="Capture Supervision et maintenance" loading="lazy" decoding="async" />
-                      </div>
-                      <h5>Supervision &amp; maintenance</h5>
-                      <p>Surveillance de l'état de l'infrastructure, maintenance des services et résolution des incidents rencontrés.</p>
-                      <ul>
-                        <li><i class="fa-solid fa-check" aria-hidden="true"></i> Surveillance CPU / RAM / stockage</li>
-                        <li><i class="fa-solid fa-check" aria-hidden="true"></i> Vérification des services</li>
-                        <li><i class="fa-solid fa-check" aria-hidden="true"></i> Diagnostic des erreurs</li>
-                        <li><i class="fa-solid fa-check" aria-hidden="true"></i> Maintenance de l'environnement</li>
-                      </ul>
-                      <div class="nas-tags"><span>Monitoring</span><span>Maintenance</span><span>Troubleshooting</span><span>TrueNAS</span></div>
-                    </article>
-                  </div>
-                </section>
-
-                <section id="nas-panel-environnement" class="nas-panneau" role="tabpanel" aria-labelledby="nas-tab-environnement" data-nas-panel="environnement" hidden>
-                  <div class="nas-panneau-intro">
-                    <h4>Environnement technique</h4>
-                    <p>Organisation générale de l'infrastructure, du matériel au réseau.</p>
-                  </div>
-                  <div class="nas-environnement">
-                    <article><h5>Matériel</h5><p>Machine dédiée, disques de stockage, ports SATA, alimentation et connectivité réseau vérifiés avant installation.</p></article>
-                    <article><h5>Système</h5><p>TrueNAS Community comme base d'administration du stockage, des datasets et des services.</p></article>
-                    <article><h5>Stockage</h5><p>Pools ZFS, datasets par usage, partages SMB, snapshots et sauvegardes.</p></article>
-                    <article><h5>Réseau</h5><p>Réseau local, exposition limitée des services, vérification des ports et accès distant sécurisé via Tailscale.</p></article>
-                  </div>
-                  <div class="nas-schema" aria-label="Schéma simplifié de l'environnement">
-                    <span>Clients locaux</span>
-                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                    <span>SMB / services</span>
-                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                    <span>TrueNAS / ZFS</span>
-                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                    <span>Sauvegardes</span>
-                  </div>
-                </section>
-
-                <section id="nas-panel-services" class="nas-panneau" role="tabpanel" aria-labelledby="nas-tab-services" data-nas-panel="services" hidden>
-                  <div class="nas-panneau-intro">
-                    <h4>Services déployés</h4>
-                    <p>Services réellement installés ou administrés dans le homelab.</p>
-                  </div>
-                  <div class="nas-services">
-                    <article><img src="assets/projects/nas/jellyfin.webp" alt="Logo Jellyfin" loading="lazy" decoding="async" /><div><h5>Jellyfin</h5><p>Streaming média et accès aux bibliothèques stockées sur le NAS.</p><span>En service</span></div></article>
-                    <article><img src="assets/projects/nas/immich.png" alt="Logo Immich" loading="lazy" decoding="async" /><div><h5>Immich</h5><p>Gestion de photos avec données persistantes sur l'infrastructure.</p><span>Opérationnel</span></div></article>
-                    <article><img src="assets/projects/nas/crafty.png" alt="Logo Crafty" loading="lazy" decoding="async" /><div><h5>Crafty / Minecraft</h5><p>Administration de serveurs Minecraft, dont Vanilla et Fabric.</p><span>Opérationnel</span></div></article>
-                    <article><img src="assets/projects/nas/nginx.jpg" alt="Logo Nginx" loading="lazy" decoding="async" /><div><h5>Nginx / services web</h5><p>Hébergement de services ou pages web sur l'environnement personnel.</p><span>Déployé</span></div></article>
-                  </div>
-                </section>
-
-                <section id="nas-panel-incidents" class="nas-panneau" role="tabpanel" aria-labelledby="nas-tab-incidents" data-nas-panel="incidents" hidden>
-                  <div class="nas-panneau-intro">
-                    <h4>Incidents résolus</h4>
-                    <p>Exemples de troubleshooting rencontrés pendant la mise en place et l'exploitation.</p>
-                  </div>
-                  <div class="nas-incidents">
-                    <article>
-                      <h5>Permissions applicatives</h5>
-                      <div><strong>Problème</strong><p>Services incapables d'accéder correctement à certains datasets.</p></div>
-                      <div><strong>Diagnostic</strong><p>Vérification des chemins montés, utilisateurs, groupes, ACL et UID/GID.</p></div>
-                      <div><strong>Solution</strong><p>Correction des droits applicatifs et validation des accès depuis les services concernés.</p></div>
-                    </article>
-                    <article>
-                      <h5>Débit et négociation réseau</h5>
-                      <div><strong>Problème</strong><p>Performances réseau inférieures à ce qui était attendu.</p></div>
-                      <div><strong>Diagnostic</strong><p>Contrôle du lien Ethernet, des ports utilisés et de la négociation réseau.</p></div>
-                      <div><strong>Solution</strong><p>Tests de débit et ajustements réseau avant validation du fonctionnement.</p></div>
-                    </article>
-                    <article>
-                      <h5>Accès distant</h5>
-                      <div><strong>Problème</strong><p>Besoin d'administrer l'infrastructure hors réseau local sans exposer inutilement l'administration.</p></div>
-                      <div><strong>Diagnostic</strong><p>Distinction entre services publics, services privés et interfaces d'administration.</p></div>
-                      <div><strong>Solution</strong><p>Utilisation de Tailscale et limitation des services exposés.</p></div>
-                    </article>
-                  </div>
-                </section>
-
-                <section id="nas-panel-competences" class="nas-panneau" role="tabpanel" aria-labelledby="nas-tab-competences" data-nas-panel="competences" hidden>
-                  <div class="nas-panneau-intro">
-                    <h4>Compétences démontrées</h4>
-                    <p>Compétences concrètement mobilisées dans le projet.</p>
-                  </div>
-                  <ul class="nas-competences">
-                    <li>Administration système</li>
-                    <li>TrueNAS</li>
-                    <li>Linux</li>
-                    <li>ZFS</li>
-                    <li>Réseau</li>
-                    <li>SMB / ACL</li>
-                    <li>Containers</li>
-                    <li>Nginx</li>
-                    <li>Tailscale</li>
-                    <li>Self-hosting</li>
-                    <li>Sauvegardes</li>
-                    <li>Troubleshooting</li>
-                    <li>Sécurité</li>
-                  </ul>
-                </section>
-              </div>
-            </section>
+            <figure class="projet-apercu projet-apercu-truenas">
+              <img src="assets/projects/nas/homelab-schema.png" alt="Schéma du serveur TrueNAS, de ses services et des accès en local et à distance" width="1216" height="768" loading="lazy" decoding="async" />
+            </figure>
+            <h3>NAS / Homelab TrueNAS</h3>
+            <p>
+              J'ai choisi les composants et assemblé mon serveur TrueNAS. J'y héberge mes
+              services, je sauvegarde mes fichiers et j'accède à mes données via Tailscale.
+            </p>
+            <ul class="technologies" aria-label="Technologies utilisées">
+              <li>TrueNAS</li>
+              <li>ZFS</li>
+              <li>SMB</li>
+              <li>Tailscale</li>
+              <li>Nginx</li>
+            </ul>
+            <div class="liens-projet">
+              <a class="lien-page-projet" href="truenas.html" aria-label="En voir plus sur mon homelab TrueNAS">
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i> En voir plus
+              </a>
+            </div>
           </article>
 
           <article class="projet apparition projet-cicd" data-cat="devops">
@@ -1032,7 +820,7 @@
               <p class="etiquette-contact">Disponibilité</p>
               <div class="disponibilite">
                 <span class="point-disponibilite"></span>
-                <p class="texte-disponibilite">Stage - 10 mai au 2 juillet 2027</p>
+                <p class="texte-disponibilite">Stage du 10 mai au 2 juillet 2027, puis alternance dès octobre 2027</p>
               </div>
             </div>
           </aside>

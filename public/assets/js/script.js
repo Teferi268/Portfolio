@@ -1,18 +1,6 @@
 const MON_MAIL = "mathieu.morinm@gmail.com";
 const NOM_DU_SITE = "@mathieu-morin-dev";
 
-const nasProject = {
-  images: {
-    infrastructure: "assets/projects/nas/nas-truenas.png",
-    services: "assets/projects/nas/services-homelab.svg",
-    remoteAccess: "assets/projects/nas/tailscale-acces-distant.png",
-    monitoring: "assets/projects/nas/truenas-dashboard.png",
-  },
-  fallbacks: {
-    monitoring: "assets/projects/nas/truenas-dashboard.png",
-  },
-};
-
 // Theme
 const initialiserTheme = () => {
   const themeButton = document.querySelector("#theme-btn");
@@ -150,7 +138,7 @@ const initialiserDetailsProjets = () => {
     if (!bouton) return;
 
     const sections = projet.querySelectorAll(
-      ".nas-details, .hungry-shot-section, .hungry-shot-grid, .hungry-shot-links"
+      ".hungry-shot-section, .hungry-shot-grid, .hungry-shot-links"
     );
     sections.forEach((section) => {
       section.hidden = true;
@@ -167,79 +155,6 @@ const initialiserDetailsProjets = () => {
         section.hidden = ouvert;
       });
     });
-  });
-};
-
-// Section NAS : onglets internes et chargement d'images sans apercu casse
-const chargerImageNas = (bloc, chemins) => {
-  const [source, ...suivants] = chemins.filter(Boolean);
-
-  if (!source) {
-    bloc.classList.add("image-manquante");
-    return;
-  }
-
-  const image = new Image();
-  const titre = bloc.closest(".nas-carte-realisation")?.querySelector("h5")?.textContent?.trim();
-  image.loading = "lazy";
-  image.decoding = "async";
-  image.alt = titre ? `Capture ${titre}` : "Capture du projet NAS TrueNAS";
-
-  image.addEventListener("load", () => {
-    bloc.replaceChildren(image);
-    bloc.classList.add("image-chargee");
-    bloc.classList.remove("image-manquante");
-  });
-
-  image.addEventListener("error", () => chargerImageNas(bloc, suivants));
-  image.src = source;
-};
-
-const initialiserNasProject = () => {
-  const projet = document.querySelector(".nas-projet");
-
-  if (!projet) return;
-
-  const tabs = Array.from(projet.querySelectorAll("[data-nas-tab]"));
-  const panels = Array.from(projet.querySelectorAll("[data-nas-panel]"));
-
-  const afficherOnglet = (nom, avecFocus = false) => {
-    tabs.forEach((tab) => {
-      const actif = tab.dataset.nasTab === nom;
-      tab.classList.toggle("actif", actif);
-      tab.setAttribute("aria-selected", String(actif));
-      tab.tabIndex = actif ? 0 : -1;
-
-      if (actif && avecFocus) {
-        tab.focus();
-      }
-    });
-
-    panels.forEach((panel) => {
-      panel.hidden = panel.dataset.nasPanel !== nom;
-    });
-  };
-
-  tabs.forEach((tab, index) => {
-    tab.addEventListener("click", () => afficherOnglet(tab.dataset.nasTab));
-    tab.addEventListener("keydown", (event) => {
-      if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key)) return;
-
-      event.preventDefault();
-      let prochainIndex = index;
-
-      if (event.key === "ArrowRight") prochainIndex = (index + 1) % tabs.length;
-      if (event.key === "ArrowLeft") prochainIndex = (index - 1 + tabs.length) % tabs.length;
-      if (event.key === "Home") prochainIndex = 0;
-      if (event.key === "End") prochainIndex = tabs.length - 1;
-
-      afficherOnglet(tabs[prochainIndex].dataset.nasTab, true);
-    });
-  });
-
-  projet.querySelectorAll(".nas-media[data-nas-image]").forEach((bloc) => {
-    const cleImage = bloc.dataset.nasImage;
-    chargerImageNas(bloc, [nasProject.images[cleImage], nasProject.fallbacks[cleImage]]);
   });
 };
 
@@ -325,7 +240,6 @@ initialiserApparitions();
 initialiserHeader();
 initialiserFiltres();
 initialiserDetailsProjets();
-initialiserNasProject();
 initialiserVisionneuseImages();
 initialiserContact();
 const year = document.querySelector("#year");
