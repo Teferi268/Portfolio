@@ -28,27 +28,24 @@ const initialiserTheme = () => {
 const initialiserNavigation = () => {
   const path = document.querySelector(".chemin");
   const links = document.querySelectorAll(".lien-navigation");
-  const sections = Array.from(document.querySelectorAll("main section[id]")).filter((section) =>
-    Array.from(links).some((link) => link.getAttribute("href") === `#${section.id}`)
-  );
+  const sections = Array.from(document.querySelectorAll("main > section[id]"));
+  if (!sections.length) return;
+  let sectionActive = null;
 
-  const setPage = (pageName) => {
-    path.textContent = `${NOM_DU_SITE}/${pageName}`;
+  const actualiserSection = () => {
+    const repere = window.innerHeight * 0.45;
+    const active = sections.find((section) => section.getBoundingClientRect().bottom > repere);
+    if (!active || active === sectionActive) return;
+    sectionActive = active;
+    path.textContent = `${NOM_DU_SITE}/${active.id}`;
     links.forEach((link) => {
-      link.classList.toggle("actif", link.getAttribute("href") === `#${pageName}`);
+      link.classList.toggle("actif", link.hash === `#${active.id}`);
     });
   };
 
-  path.addEventListener("click", () => setPage("HOME"));
-  links.forEach((link) => link.addEventListener("click", () => setPage(link.textContent)));
-
-  if ("IntersectionObserver" in window) {
-    const spy = new IntersectionObserver(
-      (entries) => entries.forEach((entry) => entry.isIntersecting && setPage(entry.target.id)),
-      { rootMargin: "-45% 0px -50% 0px" }
-    );
-    sections.forEach((section) => spy.observe(section));
-  }
+  actualiserSection();
+  window.addEventListener("scroll", actualiserSection, { passive: true });
+  window.addEventListener("resize", actualiserSection);
 };
 
 // Apparition progressive des blocs
@@ -97,24 +94,45 @@ const initialiserHeader = () => {
   window.addEventListener("scroll", majHeader, { passive: true });
 };
 
+// Le composant details reste utilisable au clavier et sans JavaScript.
+const initialiserChoixCV = () => {
+  const choix = document.querySelector(".choix-cv");
+  if (!choix) return;
+
+  const fermer = () => {
+    choix.open = false;
+    choix.querySelector("summary").focus({ preventScroll: true });
+  };
+  const fermerSiExterieur = (event) => {
+    if (choix.open && !choix.contains(event.target)) choix.open = false;
+  };
+  choix.addEventListener("toggle", () => {
+    if (choix.open) choix.querySelector(".liste-cv").scrollIntoView({ block: "nearest", behavior: "instant" });
+  });
+  document.addEventListener("click", fermerSiExterieur);
+  document.addEventListener("focusin", fermerSiExterieur);
+  choix.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && choix.open) fermer();
+  });
+  choix.querySelectorAll("a").forEach((lien) => lien.addEventListener("click", fermer));
+};
+
 // Filtres des projets
 const initialiserFiltres = () => {
   const filtres = document.querySelectorAll(".filtre");
   const projets = document.querySelectorAll(".projet");
   const vide = document.querySelector("#empty");
-  const categorieActive = { valeur: "tous" };
-
-  const actualiserProjets = () => {
+  const actualiserProjets = (categorie) => {
     let visibles = 0;
 
     filtres.forEach((filtre) => {
-      const actif = filtre.dataset.filter === categorieActive.valeur;
+      const actif = filtre.dataset.filter === categorie;
       filtre.classList.toggle("actif", actif);
       filtre.setAttribute("aria-pressed", String(actif));
     });
 
     projets.forEach((projet) => {
-      const garde = categorieActive.valeur === "tous" || projet.dataset.cat === categorieActive.valeur;
+      const garde = categorie === "tous" || projet.dataset.cat.split(/\s+/).includes(categorie);
       projet.classList.toggle("masque", !garde);
       if (garde) visibles += 1;
     });
@@ -123,13 +141,10 @@ const initialiserFiltres = () => {
   };
 
   filtres.forEach((filtre) => {
-    filtre.addEventListener("click", () => {
-      categorieActive.valeur = filtre.dataset.filter;
-      actualiserProjets();
-    });
+    filtre.addEventListener("click", () => actualiserProjets(filtre.dataset.filter));
   });
 
-  actualiserProjets();
+  actualiserProjets("tous");
 };
 
 const initialiserDetailsProjets = () => {
@@ -238,6 +253,7 @@ initialiserTheme();
 initialiserNavigation();
 initialiserApparitions();
 initialiserHeader();
+initialiserChoixCV();
 initialiserFiltres();
 initialiserDetailsProjets();
 initialiserVisionneuseImages();

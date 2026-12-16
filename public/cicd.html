@@ -4,13 +4,13 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Déploiement continu sur OVH avec GitHub Actions - Mathieu Morin</title>
-    <meta name="description" content="J'ai remplacé mes transferts manuels avec FileZilla par un workflow GitHub Actions qui vérifie les fichiers de mon portfolio et les publie sur OVH en SFTP." />
+    <meta name="description" content="Je déploie mon portfolio sur OVH avec GitHub Actions. Je présente le workflow et les pratiques DevSecOps que j’utilise pour gérer les secrets et les permissions." />
     <meta name="author" content="Mathieu Morin" />
     <meta name="theme-color" content="#F1F3F5" />
     <link rel="canonical" href="https://mathieu-morin-dev.fr/cicd.html" />
     <meta property="og:type" content="article" />
     <meta property="og:title" content="Automatisation du déploiement de mon portfolio - Mathieu Morin" />
-    <meta property="og:description" content="Je décris mon workflow GitHub Actions, les contrôles avant le transfert SFTP et le passage de FileZilla au déploiement continu sur OVH." />
+    <meta property="og:description" content="De VS Code à OVH, voici comment j’ai automatisé la mise en ligne de mon site et intégré la gestion des accès au déploiement." />
     <meta property="og:locale" content="fr_FR" />
     <meta property="og:url" content="https://mathieu-morin-dev.fr/cicd.html" />
     <meta property="og:image" content="https://mathieu-morin-dev.fr/assets/projects/cicd/execution-reussie.png" />
@@ -20,8 +20,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400..800&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-    <link rel="stylesheet" href="assets/css/style.css?v=20261215-cicd" />
-    <script src="assets/js/script.js?v=20261215-cicd" defer></script>
+    <link rel="stylesheet" href="assets/css/style.css?v=20261216-portfolio" />
+    <script src="assets/js/script.js?v=20261216-portfolio" defer></script>
   </head>
   <body>
     <script>
@@ -107,7 +107,6 @@
               <p>
                 GitHub lance le job sur une machine Ubuntu (<code>ubuntu-latest</code>).
                 L'action <code>actions/checkout@v6</code> y récupère le code du dépôt.
-                Je limite les permissions du jeton GitHub à la lecture du contenu avec <code>contents: read</code>.
               </p>
               <h3>Vérification des fichiers</h3>
               <p>
@@ -121,11 +120,6 @@
                 en SFTP sur le port 22. J'ai choisi le mode <code>overlay</code> pour ajouter ou remplacer les fichiers
                 en conservant les autres sur le serveur. Si je retire une ancienne page du dépôt,
                 je dois donc aussi la supprimer sur OVH.
-              </p>
-              <p>
-                Je stocke l'adresse du serveur, l'identifiant et le mot de passe dans les secrets
-                GitHub Actions du dépôt. Un quatrième secret contient l'empreinte de la clé d'hôte
-                SSH, qui permet de vérifier l'identité du serveur.
               </p>
             </div>
             <figure class="cicd-code">
@@ -162,6 +156,29 @@
             <code>.env*</code>, les réglages de VS Code, les dossiers <code>node_modules/</code>
             et les fichiers <code>README.md</code>.
           </p>
+        </section>
+
+        <section class="detail-projet-section" id="devsecops" aria-labelledby="titre-devsecops">
+          <p class="detail-projet-section-label">DevSecOps</p>
+          <h2 id="titre-devsecops">Comment je protège les accès pendant le déploiement</h2>
+          <p>
+            Le code de mon portfolio est public. Pour automatiser la mise en ligne, j’ai dû
+            distinguer les droits nécessaires pour lire le dépôt de ceux qui permettent de publier sur OVH.
+          </p>
+          <dl class="cicd-comparaison">
+            <div>
+              <dt>Lecture du dépôt</dt>
+              <dd>Le workflow a seulement besoin de récupérer le code. Avec <code>contents: read</code>, je limite son jeton GitHub à la lecture du contenu du dépôt.</dd>
+            </div>
+            <div>
+              <dt>Identifiants OVH</dt>
+              <dd>Je conserve l’adresse du serveur, l’identifiant et le mot de passe dans les secrets GitHub Actions. Le fichier YAML référence ces secrets par leur nom et je les transmets uniquement à l’étape de transfert.</dd>
+            </div>
+            <div>
+              <dt>Serveur de destination</dt>
+              <dd>Pour vérifier que la connexion SFTP aboutit au serveur attendu, je fournis à <code>easySFTP</code> l’empreinte de sa clé d’hôte SSH via le secret <code>OVH_SFTP_HOST_KEY</code>.</dd>
+            </div>
+          </dl>
         </section>
 
         <section class="detail-projet-section" aria-labelledby="comparaison">

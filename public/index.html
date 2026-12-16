@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Mathieu Morin - Portfolio | Infrastructure, Systèmes &amp; DevOps</title>
+    <title>Mathieu Morin | DevOps &amp; Gestion de projet IT</title>
     <meta
       name="description"
-      content="Mathieu Morin, étudiant en informatique, orienté DevOps, administration système et infrastructure. Recherche un stage du 10 mai au 2 juillet 2027."
+      content="Mathieu Morin, étudiant à Sup de Vinci. Projets DevOps et gestion de projet IT. Stage du 10 mai au 2 juillet 2027, puis alternance à la rentrée 2027."
     />
     <meta name="author" content="Mathieu Morin" />
     <meta name="theme-color" content="#F1F3F5" />
@@ -14,10 +14,10 @@
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
 
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Mathieu Morin — administration système & infrastructure" />
+    <meta property="og:title" content="Mathieu Morin | DevOps &amp; Gestion de projet IT" />
     <meta
       property="og:description"
-      content="Étudiant en informatique. DevOps, administration système, serveur TrueNAS et développement web. Stage recherché du 10 mai au 2 juillet 2027."
+      content="Du besoin utilisateur au déploiement automatisé, découvrez mes projets et mes deux CV. Je recherche un stage puis une alternance en 2027."
     />
     <meta property="og:locale" content="fr_FR" />
     <meta property="og:url" content="https://mathieu-morin-dev.fr/" />
@@ -32,8 +32,8 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
     />
-    <link rel="stylesheet" href="assets/css/style.css?v=20261215-homelab" />
-    <script src="assets/js/script.js?v=20261215-truenas" defer></script>
+    <link rel="stylesheet" href="assets/css/style.css?v=20261216-actualite-date" />
+    <script src="assets/js/script.js?v=20261216-portfolio" defer></script>
   </head>
 
   
@@ -76,7 +76,10 @@
       <!-- HOME : presentation, disponibilite et acces rapides -->
       <section class="accueil" id="HOME">
         <h1>Mathieu Morin</h1>
-        <p class="introduction-accueil">Étudiant en informatique, je m'oriente vers <br> le DevOps, l'administration système et l'infrastructure.</p>
+        <p class="introduction-accueil">
+          <strong>DevOps &amp; gestion de projet IT</strong>
+          Étudiant en informatique à Sup de Vinci
+        </p>
         <div class="reseaux">
           <a href="#CONTACT" aria-label="Accéder aux coordonnées de contact">
             <i class="fa-solid fa-envelope" aria-hidden="true"></i>
@@ -100,16 +103,22 @@
         </div>
         <div class="disponibilite">
           <span class="point-disponibilite"></span>
-          <p class="texte-disponibilite">Je recherche une alternance et un stage en DevOps et administration système</p>
+          <p class="texte-disponibilite">Je recherche un stage puis une alternance en DevOps ou comme assistant chef de projet IT.</p>
         </div>
         <div class="actions-accueil">
           <a class="bouton-projets" href="#WORK">VOIR MES PROJETS</a>
-          <a class="bouton-cv" href="assets/documents/CV_Mathieu_Morin.pdf" target="_blank" rel="noopener noreferrer">CV</a>
+          <details class="choix-cv">
+            <summary class="bouton-cv">MES CV</summary>
+            <div class="liste-cv">
+              <a href="assets/documents/CV_Mathieu_Morin_DevOps.pdf" download>CV DevOps</a>
+              <a href="assets/documents/CV_Mathieu_Morin_Chef_de_projet_IT.pdf" download>CV Assistant chef de projet IT</a>
+            </div>
+          </details>
         </div>
 
         <p class="actualite">
-          <span>En ce moment : j'administre un serveur TrueNAS et je construis des projets web en équipe</span>
-          <span class="date">[Décembre 2026]</span>
+          <span>En ce moment&nbsp;: je continue d’administrer mon <a href="truenas.html">homelab TrueNAS</a>. J’aimerais aussi y déployer une application avec Docker.</span>
+          <time datetime="2026-12">[Décembre 2026]</time>
         </p>
       </section>
 
@@ -120,34 +129,33 @@
         <div class="grille-a-propos">
           <div class="texte-a-propos apparition">
             <p>
-              Je recherche une <strong>alternance en DevOps ou en administration système
-              à partir d'octobre 2027</strong>. Je suis en deuxième année d'informatique
-              à Sup de Vinci, à La Défense.
+              Je suis en deuxième année d’informatique à Sup de Vinci, à La Défense.
+              J’aime comprendre ce dont les utilisateurs ont besoin, concevoir une solution
+              en équipe et automatiser sa mise en ligne.
             </p>
             <p>
-              Chez moi, j'ai monté un <a href="truenas.html">homelab sous TrueNAS</a> pour
-              centraliser mes fichiers et héberger des services que j'utilise au quotidien.
-              J'y gère mes photos avec Immich, ma médiathèque avec Jellyfin et un serveur
-              Minecraft avec Crafty. Quand certaines applications n'arrivaient pas à lire mes
-              fichiers, j'ai appris à identifier le compte Linux utilisé par chacune et à
-              corriger ses droits d'accès.
+              Je m’intéresse au <a href="cicd.html#devsecops">DevSecOps</a>, en particulier à la gestion des accès.
+              Pour <a href="cicd.html">déployer ce site sur OVH</a> avec GitHub Actions, j’ai limité les droits
+              du workflow et gardé mes identifiants hors du code.
+              Sur mon <a href="truenas.html">serveur TrueNAS</a>, j’ai aussi automatisé les sauvegardes.
             </p>
             <p>
-              J'ai aussi automatisé le déploiement de ce portfolio avec GitHub Actions.
-              J'aimerais maintenant rejoindre une équipe pour participer aux mises en production,
-              suivre l'état des services et apprendre à intervenir en cas d'incident.
+              Pour <a href="todolink.html">TodoLink</a>, j’ai participé à la définition des
+              fonctionnalités, à la répartition des tâches et aux tests. Sur
+              <a href="agria.html">Agria</a>, nous avons conçu en une semaine un prototype
+              qui permet aux agriculteurs de suivre leurs parcelles depuis leur téléphone.
             </p>
             <p>
-              Je cherche aussi un stage du 10 mai au 2 juillet 2027. Si l'occasion se présente,
-              j'aimerais poursuivre en alternance dans la même équipe.
+              Je souhaite rejoindre une équipe <strong>en DevOps ou comme assistant chef de projet IT</strong>
+              pour mon stage du 10 mai au 2 juillet 2027, puis poursuivre en alternance à la rentrée 2027.
             </p>
 
             <ul class="faits">
               <li><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span>2<sup>e</sup> année d'informatique</span></li>
-              <li><i class="fa-solid fa-server" aria-hidden="true"></i><span>Serveur personnel TrueNAS</span></li>
-              <li><i class="fa-solid fa-code" aria-hidden="true"></i><span>Laravel, JavaScript, Firebase</span></li>
+              <li><i class="fa-solid fa-code-branch" aria-hidden="true"></i><span>GitHub Actions</span></li>
+              <li><i class="fa-solid fa-people-group" aria-hidden="true"></i><span>Projets en équipe</span></li>
               <li><i class="fa-solid fa-language" aria-hidden="true"></i><span>Anglais C1 courant</span></li>
-              <li><i class="fa-solid fa-calendar-days" aria-hidden="true"></i><span>Alternance dès octobre 2027</span></li>
+              <li><i class="fa-solid fa-calendar-days" aria-hidden="true"></i><span>2 semaines en entreprise, 1 à l’école</span></li>
             </ul>
           </div>
 
@@ -156,137 +164,134 @@
               <span class="point-terminal rouge"></span>
               <span class="point-terminal ambre"></span>
               <span class="point-terminal vert"></span>
-              <span class="nom-terminal">mathieu@homelab</span>
+              <span class="nom-terminal">mathieu@portfolio</span>
             </div>
             <div class="corps-terminal">
-              <p><span class="invite">mathieu@homelab:~$</span> whoami</p>
+              <p><span class="invite">mathieu@portfolio:~$</span> whoami</p>
               <p class="sortie">étudiant, 2<sup>e</sup> année à Sup de Vinci</p>
-              <p><span class="invite">mathieu@homelab:~$</span> cat objectif.txt</p>
-              <p class="sortie">DevOps &amp; administration système</p>
-              <p><span class="invite">mathieu@homelab:~$</span> cat homelab.txt</p>
-              <p class="sortie">TrueNAS / ZFS / sauvegardes automatiques</p>
-              <p><span class="invite">mathieu@homelab:~$</span> <span class="curseur"></span></p>
+              <p><span class="invite">mathieu@portfolio:~$</span> cat objectif.txt</p>
+              <p class="sortie">DevOps &amp; gestion de projet IT</p>
+              <p><span class="invite">mathieu@portfolio:~$</span> cat competences.txt</p>
+              <p class="sortie">CI/CD · Automatisation · Analyse des besoins · Organisation · Tests</p>
+              <p><span class="invite">mathieu@portfolio:~$</span> cat disponibilite.txt</p>
+              <p class="sortie">Stage en mai 2027 · Alternance à la rentrée 2027</p>
+              <p><span class="invite">mathieu@portfolio:~$</span> <span class="curseur"></span></p>
             </div>
           </aside>
         </div>
 
-        <h3 class="sous-titre">Compétences techniques</h3>
-
+        <h3 class="sous-titre">Mes compétences</h3>
         <div class="competences">
-
           <article class="carte-competence apparition">
-            <h4><i class="fa-brands fa-linux" aria-hidden="true"></i> Systèmes</h4>
+            <h4><i class="fa-solid fa-infinity" aria-hidden="true"></i> DevOps &amp; CI/CD</h4>
             <ul>
-              <li>Debian, Ubuntu</li>
-              <li>Windows Server</li>
-              <li>Active Directory, GPO</li>
-              <li>Administration Linux</li>
+              <li>Git et GitHub</li>
+              <li>GitHub Actions et YAML</li>
+              <li>Gestion des secrets</li>
+              <li>Permissions du workflow</li>
+              <li>Déploiement sur OVH</li>
             </ul>
           </article>
 
           <article class="carte-competence apparition">
-            <h4><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Virtualisation</h4>
+            <h4><i class="fa-solid fa-list-check" aria-hidden="true"></i> Gestion de projet IT</h4>
             <ul>
-              <li>VMware, VirtualBox</li>
-              <li>Hyper-V</li>
-              <li>Gestion des machines virtuelles</li>
-              <li>Snapshots</li>
+              <li>Analyse des besoins</li>
+              <li>Définition des fonctionnalités</li>
+              <li>Répartition des tâches</li>
+              <li>Suivi avec Trello</li>
             </ul>
           </article>
 
           <article class="carte-competence apparition">
-            <h4><i class="fa-solid fa-network-wired" aria-hidden="true"></i> Réseaux</h4>
+            <h4><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i> Qualité et tests</h4>
             <ul>
-              <li>TCP/IP, VLAN, routage</li>
-              <li>DNS, DHCP</li>
-              <li>VPN, WireGuard</li>
-              <li>Cisco</li>
+              <li>Tests fonctionnels</li>
+              <li>Tests sur iOS et Android</li>
+              <li>Correction des anomalies</li>
+              <li>Amélioration des interfaces</li>
             </ul>
           </article>
 
           <article class="carte-competence apparition">
-            <h4><i class="fa-solid fa-infinity" aria-hidden="true"></i> DevOps & CI/CD</h4>
+            <h4><i class="fa-solid fa-gears" aria-hidden="true"></i> Automatisation</h4>
             <ul>
-              <li>Git, GitHub</li>
-              <li>GitHub Actions</li>
-              <li>Pipelines CI/CD</li>
-              <li>Automatisation des déploiements</li>
+              <li>Déploiements en SFTP</li>
+              <li>Scénarios Make.com</li>
+              <li>Webhooks</li>
+              <li>Sauvegardes planifiées</li>
             </ul>
           </article>
 
           <article class="carte-competence apparition">
-            <h4><i class="fa-solid fa-terminal" aria-hidden="true"></i> Programmation & Scripting</h4>
+            <h4><i class="fa-solid fa-code" aria-hidden="true"></i> Développement</h4>
             <ul>
-              <li>Python</li>
-              <li>Bash, PowerShell</li>
-              <li>SQL</li>
-              <li>HTML, CSS, JavaScript</li>
+              <li>Python et SQL</li>
+              <li>PHP et Laravel</li>
+              <li>JavaScript et TypeScript</li>
+              <li>React Native et Expo</li>
             </ul>
           </article>
 
           <article class="carte-competence apparition">
-            <h4><i class="fa-solid fa-hard-drive" aria-hidden="true"></i> Stockage & Sauvegarde</h4>
+            <h4><i class="fa-solid fa-server" aria-hidden="true"></i> Infrastructure et cloud</h4>
             <ul>
-              <li>TrueNAS, ZFS</li>
-              <li>NAS, RAID</li>
-              <li>SMB, NFS, rsync</li>
-              <li>Gestion des utilisateurs</li>
+              <li>Linux et Windows Server</li>
+              <li>TrueNAS et ZFS</li>
+              <li>Virtualisation</li>
+              <li>Hébergement OVH</li>
             </ul>
           </article>
 
           <article class="carte-competence apparition">
-            <h4><i class="fa-solid fa-cloud" aria-hidden="true"></i> Hébergement & Services</h4>
+            <h4><i class="fa-solid fa-network-wired" aria-hidden="true"></i> Réseaux et sécurité</h4>
             <ul>
-              <li>Nginx, OVH</li>
-              <li>SSH, FTP, SFTP</li>
-              <li>Jellyfin</li>
-              <li>Services auto-hébergés</li>
+              <li>TCP/IP, VLAN et routage</li>
+              <li>DNS et DHCP</li>
+              <li>SSH et VPN</li>
+              <li>Gestion des accès</li>
             </ul>
           </article>
 
           <article class="carte-competence apparition">
-            <h4><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Sécurité & Supervision</h4>
+            <h4><i class="fa-solid fa-people-group" aria-hidden="true"></i> Communication et collaboration</h4>
             <ul>
-              <li>Gestion des droits et accès</li>
-              <li>Pare-feu</li>
-              <li>Grafana</li>
-              <li>Analyse des logs</li>
+              <li>Travail en équipe</li>
+              <li>Présentation technique</li>
+              <li>Documentation</li>
+              <li>Aide aux utilisateurs</li>
             </ul>
           </article>
-
         </div>
+        <p class="apprentissages">En 2027, je souhaite approfondir mes connaissances en
+          <strong>conteneurisation avec Docker, services cloud, méthodes agiles et ITIL</strong>.</p>
 
         <h3 class="sous-titre">Parcours</h3>
         <ol class="parcours">
           <li class="apparition">
-            <span class="periode">À partir d'octobre 2027</span>
-            <h4>Alternance recherchée en DevOps ou en administration système</h4>
-            <p>En troisième année à Sup de Vinci, le rythme prévu est de deux semaines en entreprise et une semaine en formation.</p>
+            <span class="periode">Rentrée 2027</span>
+            <h4>Alternance en DevOps ou comme assistant chef de projet IT</h4>
+            <p>Pour ma troisième année à Sup de Vinci, je recherche une alternance au rythme de deux semaines en entreprise et une semaine en formation.</p>
           </li>
           <li class="apparition">
             <span class="periode">Du 10 mai au 2 juillet 2027</span>
             <h4>Stage de fin de deuxième année</h4>
-            <p>Je recherche un stage pour participer à l'administration de serveurs et automatiser des tâches de maintenance.</p>
+            <p>J’aimerais automatiser des déploiements ou accompagner une équipe projet, de l’analyse des besoins aux tests fonctionnels.</p>
           </li>
           <li class="apparition">
-            <span class="periode">depuis 2026</span>
-            <h4>2<sup>e</sup> année d'informatique</h4>
+            <span class="periode">2025 – 2027</span>
+            <h4>Cycle préparatoire en informatique</h4>
             <p>Développement, systèmes, réseaux, cloud et cybersécurité à Sup de Vinci, La Défense.</p>
           </li>
           <li class="apparition">
-            <span class="periode">depuis 2025</span>
-            <h4>Mise en place et administration de mon homelab TrueNAS</h4>
-            <p>
-              J'ai installé TrueNAS sur une machine dédiée, organisé le stockage avec ZFS et
-              configuré les partages SMB. J'ai ensuite automatisé les sauvegardes et mis en place
-              l'accès à distance avec Tailscale. Aujourd'hui, je surveille l'état des disques et
-              j'assure la maintenance des services.
-            </p>
+            <span class="periode">2026</span>
+            <h4>Projets académiques et personnels</h4>
+            <p>Conception de TodoLink et d’Agria en équipe et automatisation du déploiement de mon portfolio avec GitHub Actions.</p>
           </li>
           <li class="apparition">
-            <span class="periode">2025</span>
-            <h4>1<sup>re</sup> année d'informatique</h4>
-            <p>Algorithmique, développement web et premiers projets en équipe, du cahier des charges à la soutenance.</p>
+            <span class="periode">Depuis 2025</span>
+            <h4>Installation et suivi de mon serveur TrueNAS</h4>
+            <p>J’ai assemblé mon serveur, configuré le stockage ZFS et automatisé les sauvegardes. Je veille au bon fonctionnement des services que j’héberge pour mes proches.</p>
           </li>
         </ol>
       </section>
@@ -295,47 +300,19 @@
       <section class="projets" id="WORK" aria-labelledby="work-title">
         <h2 class="titre" id="work-title">WORK</h2>
         <p class="introduction-section">
-          Des projets personnels qui montrent autant ce que je construis que la manière dont je
-          diagnostique et fiabilise ce qui tourne dessous.
+          Comment passer d’un besoin à une application qui fonctionne ? Je partage ici mes choix
+          techniques, mon rôle dans chaque équipe et ce que les tests nous ont appris.
         </p>
 
-        <!-- Projets issus des dépôts publics GitHub -->
         <div class="filtres" role="group" aria-label="Filtrer les projets">
           <button class="filtre actif" type="button" data-filter="tous">Tous</button>
-          <button class="filtre" type="button" data-filter="infra">Infra</button>
           <button class="filtre" type="button" data-filter="devops">DevOps</button>
-          <button class="filtre" type="button" data-filter="script">Scripts</button>
-          <button class="filtre" type="button" data-filter="web">Web</button>
+          <button class="filtre" type="button" data-filter="gestion">Gestion de projet</button>
+          <button class="filtre" type="button" data-filter="infra">Infrastructure</button>
+          <button class="filtre" type="button" data-filter="dev">Développement</button>
         </div>
         <div class="liste-projets" id="projects">
-          <article class="projet apparition projet-truenas" data-cat="infra">
-            <div class="tete-projet">
-              <i class="fa-solid fa-server icone-projet" aria-hidden="true"></i>
-              <span class="etat-projet termine">En production</span>
-            </div>
-            <figure class="projet-apercu projet-apercu-truenas">
-              <img src="assets/projects/nas/homelab-schema.png" alt="Schéma du serveur TrueNAS, de ses services et des accès en local et à distance" width="1216" height="768" loading="lazy" decoding="async" />
-            </figure>
-            <h3>NAS / Homelab TrueNAS</h3>
-            <p>
-              J'ai choisi les composants et assemblé mon serveur TrueNAS. J'y héberge mes
-              services, je sauvegarde mes fichiers et j'accède à mes données via Tailscale.
-            </p>
-            <ul class="technologies" aria-label="Technologies utilisées">
-              <li>TrueNAS</li>
-              <li>ZFS</li>
-              <li>SMB</li>
-              <li>Tailscale</li>
-              <li>Nginx</li>
-            </ul>
-            <div class="liens-projet">
-              <a class="lien-page-projet" href="truenas.html" aria-label="En voir plus sur mon homelab TrueNAS">
-                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i> En voir plus
-              </a>
-            </div>
-          </article>
-
-          <article class="projet apparition projet-cicd" data-cat="devops">
+          <article class="projet apparition projet-cicd" data-cat="devops dev">
             <div class="tete-projet">
               <i class="fa-solid fa-code-branch icone-projet" aria-hidden="true"></i>
               <span class="etat-projet termine">En production</span>
@@ -343,13 +320,14 @@
             <figure class="projet-apercu projet-apercu-cicd">
               <img src="assets/projects/cicd/execution-reussie.png" alt="Déploiement réussi sur la branche main dans GitHub Actions" width="2080" height="976" loading="lazy" decoding="async" />
             </figure>
-            <h3>Automatisation du déploiement de mon portfolio</h3>
+            <h3>Déploiement continu du portfolio</h3>
             <p>
-              Quand j'envoie mes modifications sur la branche <code>main</code>, GitHub Actions
-              vérifie la présence de quatre fichiers puis publie mon site sur OVH en SFTP.
+              À chaque envoi sur <code>main</code>, GitHub Actions vérifie quatre fichiers et
+              publie le site sur OVH. J’ai limité les droits du workflow et isolé les identifiants
+              de déploiement dans GitHub Secrets.
             </p>
-            <ul class="technologies" aria-label="Technologies utilisées">
-              <li>Git</li>
+            <ul class="technologies" aria-label="Pratiques et technologies utilisées">
+              <li>DevSecOps</li>
               <li>GitHub Actions</li>
               <li>YAML</li>
               <li>SFTP</li>
@@ -360,6 +338,98 @@
                 <i class="fa-brands fa-github" aria-hidden="true"></i> Code
               </a>
               <a class="lien-page-projet" href="cicd.html" aria-label="En voir plus sur le déploiement de mon portfolio">
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i> En voir plus
+              </a>
+            </div>
+          </article>
+
+          <article class="projet apparition" data-cat="gestion dev">
+            <div class="tete-projet">
+              <i class="fa-solid fa-people-group icone-projet" aria-hidden="true"></i>
+              <span class="etat-projet termine">terminé</span>
+            </div>
+            <figure class="projet-apercu projet-apercu-todolink">
+              <img src="assets/projects/todolink/dashboard.webp" alt="Aperçu du tableau de bord des tâches de TodoLink" loading="lazy" decoding="async" />
+            </figure>
+            <h3>TodoLink</h3>
+            <p>
+              Comment savoir qui fait quoi et pour quand ? En équipe de trois, j’ai participé à
+              la définition des fonctionnalités, à la répartition des tâches et aux tests de
+              notre application collaborative.
+            </p>
+            <ul class="technologies" aria-label="Méthodes et technologies">
+              <li>Analyse des besoins</li>
+              <li>Tests fonctionnels</li>
+              <li>Laravel</li>
+              <li>PHP</li>
+              <li>Tailwind CSS</li>
+            </ul>
+            <div class="liens-projet">
+              <a href="https://github.com/meowklr/todolink_projet_mes" target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-github" aria-hidden="true"></i> Code
+              </a>
+              <a class="lien-page-projet" href="todolink.html">
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i> En voir plus
+              </a>
+            </div>
+          </article>
+
+          <article class="projet apparition projet-agria" data-cat="gestion dev">
+            <div class="tete-projet">
+              <i class="fa-solid fa-seedling icone-projet" aria-hidden="true"></i>
+              <span class="etat-projet termine">terminé</span>
+            </div>
+            <figure class="projet-apercu projet-apercu-agria">
+              <img src="assets/projects/agria/carte-creation.webp" alt="Aperçu de la carte satellite pour créer une parcelle dans Agria" loading="lazy" decoding="async" />
+            </figure>
+            <h3>Agria</h3>
+            <p>
+              À quatre, nous avions une semaine pour créer un prototype de suivi agricole.
+              J’ai contribué à l’analyse des besoins et au choix de solutions pour suivre
+              les parcelles sur mobile, même sans réseau.
+            </p>
+            <ul class="technologies">
+              <li>Personas</li>
+              <li>Trello</li>
+              <li>React Native</li>
+              <li>Firebase</li>
+              <li>Make.com</li>
+            </ul>
+            <div class="liens-projet">
+              <a href="https://github.com/meowklr/Agria" target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-github" aria-hidden="true"></i> Code
+              </a>
+              <a href="assets/documents/Rapport_Agria_2026.docx" target="_blank" rel="noopener noreferrer">
+                <i class="fa-solid fa-file-word" aria-hidden="true"></i> Rapport
+              </a>
+              <a class="lien-page-projet" href="agria.html">
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i> En voir plus
+              </a>
+            </div>
+          </article>
+
+          <article class="projet apparition projet-truenas" data-cat="devops infra">
+            <div class="tete-projet">
+              <i class="fa-solid fa-server icone-projet" aria-hidden="true"></i>
+              <span class="etat-projet termine">En production</span>
+            </div>
+            <figure class="projet-apercu projet-apercu-truenas">
+              <img src="assets/projects/nas/homelab-schema.png" alt="Schéma du serveur TrueNAS, de ses services et des accès en local et à distance" width="1216" height="768" loading="lazy" decoding="async" />
+            </figure>
+            <h3>NAS / Homelab TrueNAS</h3>
+            <p>
+              J’ai assemblé un serveur pour héberger mes services et centraliser mes fichiers.
+              J’ai automatisé les sauvegardes et je surveille l’état des disques sous TrueNAS.
+            </p>
+            <ul class="technologies" aria-label="Technologies utilisées">
+              <li>TrueNAS</li>
+              <li>ZFS</li>
+              <li>SMB</li>
+              <li>Tailscale</li>
+              <li>Nginx</li>
+            </ul>
+            <div class="liens-projet">
+              <a class="lien-page-projet" href="truenas.html" aria-label="En voir plus sur mon homelab TrueNAS">
                 <i class="fa-solid fa-arrow-right" aria-hidden="true"></i> En voir plus
               </a>
             </div>
@@ -392,79 +462,16 @@
             </div>
           </article>
 
-          <article class="projet apparition projet-agria" data-cat="web">
-            <div class="tete-projet">
-              <i class="fa-solid fa-seedling icone-projet" aria-hidden="true"></i>
-              <span class="etat-projet termine">terminé</span>
-            </div>
-            <figure class="projet-apercu projet-apercu-agria">
-              <img src="assets/projects/agria/carte-creation.webp" alt="Aperçu de la carte satellite pour créer une parcelle dans Agria" loading="lazy" decoding="async" />
-            </figure>
-            <h3>Agria</h3>
-            <p>
-              Projet de groupe réalisé en Bachelor 1 (2025/2026) : une application mobile de suivi
-              agricole et un prototype web. Agria permet de gérer des parcelles sur carte satellite,
-              consulter la météo, diagnostiquer les cultures et recevoir des alertes enrichies par IA.
-            </p>
-            <ul class="technologies">
-              <li>TypeScript</li>
-              <li>React Native</li>
-              <li>Expo</li>
-              <li>Firebase</li>
-              <li>Leaflet</li>
-              <li>Make.com</li>
-            </ul>
-            <div class="liens-projet">
-              <a href="https://github.com/meowklr/Agria" target="_blank" rel="noopener noreferrer">
-                <i class="fa-brands fa-github" aria-hidden="true"></i> Code
-              </a>
-              <a href="assets/documents/Rapport_Agria_2026.docx" target="_blank" rel="noopener noreferrer">
-                <i class="fa-solid fa-file-word" aria-hidden="true"></i> Rapport
-              </a>
-              <a class="lien-page-projet" href="agria.html">
-                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i> En voir plus
-              </a>
-            </div>
-          </article>
-
-          <article class="projet apparition" data-cat="web">
-            <div class="tete-projet">
-              <i class="fa-solid fa-people-group icone-projet" aria-hidden="true"></i>
-              <span class="etat-projet termine">terminé</span>
-            </div>
-            <figure class="projet-apercu projet-apercu-todolink">
-              <img src="assets/projects/todolink/dashboard.webp" alt="Aperçu du tableau de bord des tâches de TodoLink" loading="lazy" decoding="async" />
-            </figure>
-            <h3>TodoLink</h3>
-            <p>
-              Projet réalisé en groupe de 3 à l'école : une application Laravel pour créer,
-              assigner et suivre des tâches avec priorités, pièces jointes et synchronisation calendrier.
-            </p>
-            <ul class="technologies">
-              <li>Laravel</li>
-              <li>PHP</li>
-              <li>Tailwind CSS</li>
-            </ul>
-            <div class="liens-projet">
-              <a href="https://github.com/meowklr/todolink_projet_mes" target="_blank" rel="noopener noreferrer">
-                <i class="fa-brands fa-github" aria-hidden="true"></i> Code
-              </a>
-              <a class="lien-page-projet" href="todolink.html">
-                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i> En voir plus
-              </a>
-            </div>
-          </article>
-
-          <article class="projet apparition" data-cat="web">
+          <article class="projet apparition" data-cat="gestion dev">
             <div class="tete-projet">
               <i class="fa-solid fa-paw icone-projet" aria-hidden="true"></i>
               <span class="etat-projet termine">terminé</span>
             </div>
             <h3>L'Atelier Tout Doux</h3>
             <p>
-              Site vitrine et boutique pour une créatrice de peluches au crochet : catalogue filtrable,
-              créations sur mesure, FAQ et formulaire de contact. J'ai conçu l'identité, l'expérience
-              et la structure du site, puis utilisé l'IA comme outil de production et d'itération du code.
+              Pour une créatrice de peluches au crochet, j’ai conçu un catalogue filtrable et
+              un parcours de commande sur mesure. J’ai défini l’identité visuelle et la structure
+              du site, puis utilisé l’IA pour écrire et améliorer le code.
             </p>
             <ul class="technologies">
               <li>HTML</li>
@@ -482,7 +489,7 @@
             </div>
           </article>
 
-          <article class="projet apparition" data-cat="web">
+          <article class="projet apparition" data-cat="dev">
             <div class="tete-projet">
               <i class="fa-solid fa-cloud-sun icone-projet" aria-hidden="true"></i>
               <span class="etat-projet en-cours">en évolution</span>
@@ -507,7 +514,7 @@
             </div>
           </article>
 
-          <article class="projet apparition" data-cat="script">
+          <article class="projet apparition" data-cat="dev">
             <div class="tete-projet">
               <i class="fa-brands fa-python icone-projet" aria-hidden="true"></i>
               <span class="etat-projet termine">terminé</span>
@@ -529,7 +536,7 @@
             </div>
           </article>
 
-          <article class="projet projet-principal hungry-shot-projet apparition" data-cat="script">
+          <article class="projet projet-principal hungry-shot-projet apparition" data-cat="dev">
             <div class="hungry-shot-hero">
               <div class="hungry-shot-intro">
                 <div class="hungry-shot-entete">
@@ -713,7 +720,7 @@
             </div>
           </article>
 
-          <article class="projet apparition" data-cat="web">
+          <article class="projet apparition" data-cat="dev">
             <div class="tete-projet">
               <i class="fa-solid fa-table-columns icone-projet" aria-hidden="true"></i>
               <span class="etat-projet termine">terminé</span>
@@ -738,7 +745,7 @@
             </div>
           </article>
 
-          <article class="projet apparition" data-cat="web">
+          <article class="projet apparition" data-cat="dev">
             <div class="tete-projet">
               <i class="fa-solid fa-calculator icone-projet" aria-hidden="true"></i>
               <span class="etat-projet termine">terminé</span>
@@ -770,22 +777,31 @@
       <!-- CONTACT : e-mail et liens externes -->
       <section class="contact" id="CONTACT" aria-labelledby="contact-title">
         <h2 class="titre" id="contact-title">CONTACT</h2>
-          <p class="introduction-section">
-          Une question, une piste de stage ou une opportunité en DevOps ? Contactez-moi directement.
+        <p class="introduction-section">
+          Vous proposez un stage ou une alternance en DevOps ou en gestion de projet IT ?
+          Je serais ravi d’échanger avec vous.
         </p>
 
         <div class="grille-contact">
           <div class="carte-contact contact-direct apparition">
             <p class="etiquette-contact">Me contacter</p>
             <p class="texte-contact">
-              Envoyez-moi directement un e-mail à l'adresse ci-dessous. Elle est
-              cliquable et peut aussi être copiée en un clic.
+              Écrivez-moi pour me parler de votre équipe et des missions que vous proposez.
             </p>
             <div class="adresse-contact">
               <a href="mailto:mathieu.morinm@gmail.com">mathieu.morinm@gmail.com</a>
               <button class="bouton-copie" id="copy-btn" type="button" aria-label="Copier l'adresse e-mail">
                 <i class="fa-regular fa-copy" aria-hidden="true"></i>
               </button>
+            </div>
+            <p class="etiquette-contact">Télécharger mon CV au format PDF</p>
+            <div class="cv-contact">
+              <a href="assets/documents/CV_Mathieu_Morin_DevOps.pdf" download>
+                <i class="fa-solid fa-download" aria-hidden="true"></i> CV DevOps
+              </a>
+              <a href="assets/documents/CV_Mathieu_Morin_Chef_de_projet_IT.pdf" download>
+                <i class="fa-solid fa-download" aria-hidden="true"></i> CV Assistant chef de projet IT
+              </a>
             </div>
           </div>
 
@@ -803,16 +819,6 @@
                     <i class="fa-brands fa-github" aria-hidden="true"></i> GitHub
                   </a>
                 </li>
-                <li>
-                  <a href="assets/documents/CV_Mathieu_Morin.pdf" target="_blank" rel="noopener noreferrer">
-                    <i class="fa-regular fa-file-lines" aria-hidden="true"></i> Curriculum vitae
-                  </a>
-                </li>
-                <li>
-                  <a href="assets/documents/CV_Mathieu_Morin_ATS_sdv.pdf" target="_blank" rel="noopener noreferrer">
-                    <i class="fa-regular fa-file-lines" aria-hidden="true"></i> CV Sup de Vinci (ATS)
-                  </a>
-                </li>
               </ul>
             </div>
 
@@ -820,7 +826,7 @@
               <p class="etiquette-contact">Disponibilité</p>
               <div class="disponibilite">
                 <span class="point-disponibilite"></span>
-                <p class="texte-disponibilite">Stage du 10 mai au 2 juillet 2027, puis alternance dès octobre 2027</p>
+                <p class="texte-disponibilite">Stage du 10 mai au 2 juillet 2027, puis alternance à la rentrée 2027.</p>
               </div>
             </div>
           </aside>

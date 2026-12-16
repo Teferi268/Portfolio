@@ -1,14 +1,16 @@
 # Portfolio de Mathieu Morin
 
-Portfolio personnel consacré à l’administration système, à l’infrastructure réseau et au DevOps. Le site présente mon parcours, mes compétences, mes projets et mon CV. [Voir le portfolio en ligne](https://mathieu-morin-dev.fr/)
+Étudiant en informatique à Sup de Vinci, je recherche un stage du 10 mai au 2 juillet 2027, puis une alternance à la rentrée 2027 en DevOps ou comme assistant chef de projet IT. [Voir le portfolio en ligne](https://mathieu-morin-dev.fr/)
+
+Le menu « Mes CV » et la section Contact proposent deux téléchargements. [CV DevOps](public/assets/documents/CV_Mathieu_Morin_DevOps.pdf) · [CV Assistant chef de projet IT](public/assets/documents/CV_Mathieu_Morin_Chef_de_projet_IT.pdf)
 
 ## Projets présentés
 
-- **[Homelab TrueNAS](public/truenas.html)** - cahier des charges, choix du matériel, assemblage du serveur, stockage ZFS et services auto-hébergés.
-- **[Automatisation du déploiement de mon portfolio](public/cicd.html)** - publication sur OVH en SFTP avec GitHub Actions.
-- **Architecture Réseau & Services** — maquette d’un réseau d’entreprise sous Cisco Packet Tracer, avec segmentation VLAN, adressage VLSM, routage inter-VLAN et services DHCP et DNS.
-- **Agria** — application mobile de suivi des cultures avec cartographie des parcelles, météo et diagnostic guidé.
-- **TodoLink** — application web de gestion et de suivi des tâches.
+- **[Déploiement continu du portfolio](public/cicd.html)** — contrôle des fichiers et publication sur OVH en SFTP avec GitHub Actions.
+- **[TodoLink](public/todolink.html)** — analyse des besoins, organisation du travail à trois et tests fonctionnels d’une application de gestion de tâches.
+- **[Agria](public/agria.html)** — conception à quatre d’un prototype mobile de suivi agricole, de l’analyse des besoins aux tests sur iOS et Android.
+- **[Homelab TrueNAS](public/truenas.html)** — choix du matériel, stockage ZFS, sauvegardes automatisées et suivi des services auto-hébergés.
+- **[Architecture réseau et services](public/reseau.html)** — maquette d’un réseau d’entreprise sous Cisco Packet Tracer avec segmentation VLAN, routage inter-VLAN, DHCP et DNS.
 
 L’accueil présente aussi le jeu Pygame Hungry Shot, un jeu Python avec base de données et le site L’Atelier Tout Doux. Il donne accès à trois démos intégrées — un tableau de bord météo, un mini-dashboard et une calculatrice.
 
@@ -39,7 +41,7 @@ Avec PHP, `php -S 127.0.0.1:8000 -t public` lance aussi un serveur local. Les re
 │   ├── assets/
 │   │   ├── css/                  # Styles partagés
 │   │   ├── js/                   # Interactions du portfolio
-│   │   ├── documents/            # CV et rapport Agria
+│   │   ├── documents/            # Deux CV et rapport Agria
 │   │   ├── projects/             # Médias et ressources par projet
 │   │   └── favicon.svg
 │   ├── demos/

@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Agria - Mathieu Morin</title>
-    <meta name="description" content="Découvrez Agria, une application de suivi agricole avec cartographie des parcelles, météo, alertes et diagnostic des cultures par IA." />
+    <meta name="description" content="Agria, du besoin des agriculteurs aux tests sur iOS et Android. Organisation à quatre, choix techniques et conception d’un prototype mobile en une semaine." />
     <meta name="theme-color" content="#F1F3F5" />
     <link rel="canonical" href="https://mathieu-morin-dev.fr/agria.html" />
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
@@ -12,8 +12,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-    <link rel="stylesheet" href="assets/css/style.css?v=20261124-project-pages" />
-    <script src="assets/js/script.js?v=20261124-project-pages" defer></script>
+    <link rel="stylesheet" href="assets/css/style.css?v=20261216-portfolio" />
+    <script src="assets/js/script.js?v=20261216-portfolio" defer></script>
   </head>
   <body>
     <script>
@@ -53,7 +53,7 @@
             Il réunit météo locale, suivi des parcelles et diagnostic des cultures pour aider à
             prendre des décisions directement sur le terrain.
           </p>
-          <p class="agria-contexte">Projet de Bachelor 1 réalisé par quatre étudiants en une semaine · Testé sur iOS et Android avec Expo Go</p>
+          <p class="projet-contexte">Sup de Vinci · 4 étudiants · 1 semaine · Prototype testé sur iOS et Android</p>
           <div class="detail-projet-actions">
             <a class="action-principale" href="https://github.com/meowklr/Agria" target="_blank" rel="noopener noreferrer">
               <i class="fa-brands fa-github" aria-hidden="true"></i> Voir le code source
@@ -62,7 +62,9 @@
               <i class="fa-solid fa-file-word" aria-hidden="true"></i> Lire le rapport
             </a>
           </div>
-          <ul class="technologies detail-projet-technologies" aria-label="Technologies utilisées">
+          <ul class="technologies detail-projet-technologies" aria-label="Méthodes et technologies">
+            <li>Personas</li>
+            <li>Trello</li>
             <li>TypeScript</li>
             <li>React Native</li>
             <li>Expo</li>
@@ -74,15 +76,29 @@
           </ul>
         </div>
 
-        <section class="detail-projet-section" aria-labelledby="agria-fonctionnalites">
-          <p class="detail-projet-section-label">Présentation</p>
-          <h2 id="agria-fonctionnalites">Un compagnon numérique pour le suivi des cultures</h2>
+        <section class="detail-projet-section" aria-labelledby="agria-organisation">
+          <p class="detail-projet-section-label">Gestion de projet IT</p>
+          <h2 id="agria-organisation">Une semaine pour concevoir un prototype à quatre</h2>
           <p>
-            Le projet part d'un constat : les agriculteurs ont besoin d'outils mobiles simples pour
-            cartographier leurs parcelles, consulter une météo localisée et repérer les maladies. Agria
-            rassemble ces usages dans une seule application, pensée pour rester utile même lorsque la
-            connexion internet n'est pas permanente.
+            J’ai contribué à l’analyse des besoins et à la recherche de solutions techniques.
+            Pour guider nos choix, nous avons construit trois personas à partir de notre veille.
+            Un céréalier veut repérer une maladie sur une parcelle, une viticultrice consulte la météo
+            avant un traitement et un administrateur de coopérative suit les comptes des adhérents.
           </p>
+          <p>
+            Au démarrage, nous avons utilisé Trello pour visualiser le travail à faire sur les
+            écrans, la cartographie et la météo, les données et les automatisations. Nous avons
+            réparti les tâches au fil de la semaine selon les besoins et les compétences de chacun.
+          </p>
+          <p>
+            Sur le terrain, la connexion peut être intermittente. Nous avons donc prévu
+            une sauvegarde locale des données et leur synchronisation au retour du réseau.
+          </p>
+        </section>
+
+        <section class="detail-projet-section" aria-labelledby="agria-fonctionnalites">
+          <p class="detail-projet-section-label">Fonctionnalités</p>
+          <h2 id="agria-fonctionnalites">Suivre ses parcelles depuis son téléphone</h2>
           <div class="detail-projet-fonctionnalites agria-modules">
             <article>
               <i class="fa-solid fa-cloud-sun" aria-hidden="true"></i>
@@ -129,22 +145,20 @@
           <p class="detail-projet-section-label">Retour d'expérience</p>
           <h2 id="agria-realisation">Les défis du projet</h2>
           <p>
-            Le projet a été mené en équipe de quatre sur une semaine. Pour intégrer Leaflet, une
-            bibliothèque conçue pour le web, dans l'application mobile, nous l'avons isolée dans une
-            WebView et reliée à React Native par échange de messages. Le dessin tactile des parcelles
-            a demandé plusieurs ajustements : fermeture automatique du polygone, zone de sélection
-            élargie et aimantation aux parcelles voisines.
+            Pour réutiliser la carte du prototype web dans l’application mobile, nous avons intégré
+            Leaflet dans une WebView. Sur un écran tactile, il était difficile de toucher exactement
+            le point de départ pour terminer le tracé d’une parcelle. Nous avons agrandi la zone de
+            sélection et prévu une fermeture automatique quand le doigt revient près du premier point.
           </p>
           <p>
-            Le backend a également évolué pendant le projet : nous sommes passés de Supabase à Firebase
-            pour simplifier l'initialisation sous React Native et bénéficier de la synchronisation en
-            temps réel. Les données sont d'abord enregistrées localement, puis synchronisées dès que
-            le service est disponible.
+            La configuration des droits d’accès et l’initialisation de Supabase sous React Native
+            bloquaient l’équipe. Nous avons choisi Firebase pour simplifier l’intégration et bénéficier
+            de la synchronisation en temps réel.
           </p>
           <p>
-            Agria reste un prototype fonctionnel, testé sur iOS et Android via Expo Go. Le diagnostic
-            actuel s'appuie sur le rapprochement des symptômes; l'analyse directe d'une photo et
-            l'extension du diagnostic à d'autres cultures font partie des pistes d'évolution.
+            Nous avons testé le prototype sur iOS et Android avec Expo Go. Le diagnostic repose
+            aujourd’hui sur les symptômes renseignés par l’utilisateur. L’analyse d’une photo et
+            la prise en charge d’autres cultures restent des pistes d’évolution.
           </p>
         </section>
 

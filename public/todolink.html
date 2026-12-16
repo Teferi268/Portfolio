@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>TodoLink - Mathieu Morin</title>
-    <meta name="description" content="Découvrez TodoLink, une application Laravel de création, d'assignation et de suivi de tâches réalisée en équipe." />
+    <meta name="description" content="TodoLink, une application collaborative développée à trois. Ma contribution à l’analyse des besoins, au développement Laravel, aux tests et à la soutenance." />
     <meta name="theme-color" content="#F1F3F5" />
     <link rel="canonical" href="https://mathieu-morin-dev.fr/todolink.html" />
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
@@ -12,8 +12,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-    <link rel="stylesheet" href="assets/css/style.css?v=20261124-project-pages" />
-    <script src="assets/js/script.js?v=20261124-project-pages" defer></script>
+    <link rel="stylesheet" href="assets/css/style.css?v=20261216-portfolio" />
+    <script src="assets/js/script.js?v=20261216-portfolio" defer></script>
   </head>
   <body>
     <script>
@@ -49,15 +49,18 @@
         <div class="detail-projet-entete">
           <h1 class="titre">TodoLink</h1>
           <p class="detail-projet-description">
-            Une application Laravel conçue en groupe de trois pour créer, assigner et suivre des tâches.
-            Elle réunit les priorités, les pièces jointes et la synchronisation avec un calendrier.
+            Qui doit faire quoi, et pour quand ? Avec deux autres étudiants, j’ai conçu une
+            application qui rassemble les tâches, les responsables et les échéances au même endroit.
           </p>
+          <p class="projet-contexte">Sup de Vinci · 2026 · Équipe de trois étudiants</p>
           <div class="detail-projet-actions">
             <a class="action-principale" href="https://github.com/meowklr/todolink_projet_mes" target="_blank" rel="noopener noreferrer">
               <i class="fa-brands fa-github" aria-hidden="true"></i> Voir le code source
             </a>
           </div>
-          <ul class="technologies detail-projet-technologies" aria-label="Technologies utilisées">
+          <ul class="technologies detail-projet-technologies" aria-label="Méthodes et technologies">
+            <li>Analyse des besoins</li>
+            <li>Tests fonctionnels</li>
             <li>Laravel</li>
             <li>PHP</li>
             <li>Tailwind CSS</li>
@@ -65,19 +68,48 @@
         </div>
 
         <section class="detail-projet-section" aria-labelledby="todolink-fonctionnalites">
-          <p class="detail-projet-section-label">Présentation</p>
-          <h2 id="todolink-fonctionnalites">Le suivi des tâches, de la création à l'échéance</h2>
+          <p class="detail-projet-section-label">Analyse des besoins</p>
+          <h2 id="todolink-fonctionnalites">De la création d’une tâche à son échéance</h2>
           <p>
-            TodoLink centralise l'organisation d'un programme de tâches. Les utilisateurs peuvent
-            détailler le travail à effectuer, le confier à des collaborateurs et suivre les priorités
-            et échéances depuis un tableau de bord.
+            Pour organiser un travail à plusieurs, chacun doit pouvoir retrouver ses priorités
+            et les documents associés. Nous avons traduit ce besoin en quatre actions accessibles
+            depuis l’application.
           </p>
           <div class="detail-projet-fonctionnalites">
-            <article><i class="fa-solid fa-list-check" aria-hidden="true"></i><p>Créer des tâches et préciser les actions à réaliser.</p></article>
-            <article><i class="fa-solid fa-users" aria-hidden="true"></i><p>Assigner le travail à des collaborateurs.</p></article>
-            <article><i class="fa-solid fa-flag" aria-hidden="true"></i><p>Organiser les tâches avec des priorités et des échéances.</p></article>
-            <article><i class="fa-solid fa-paperclip" aria-hidden="true"></i><p>Joindre des fichiers et synchroniser les tâches au calendrier.</p></article>
+            <article><i class="fa-solid fa-list-check" aria-hidden="true"></i><p>Décrire la tâche et joindre les fichiers utiles.</p></article>
+            <article><i class="fa-solid fa-users" aria-hidden="true"></i><p>Confier la tâche à un membre de l’équipe.</p></article>
+            <article><i class="fa-solid fa-flag" aria-hidden="true"></i><p>Fixer une priorité et une échéance.</p></article>
+            <article><i class="fa-solid fa-calendar-days" aria-hidden="true"></i><p>Synchroniser les tâches avec le calendrier.</p></article>
           </div>
+        </section>
+
+        <section class="detail-projet-section" aria-labelledby="todolink-contribution">
+          <p class="detail-projet-section-label">Organisation et contribution personnelle</p>
+          <h2 id="todolink-contribution">Mon rôle dans l’équipe</h2>
+          <p>
+            J’ai participé à l’analyse des besoins et à la définition des fonctionnalités.
+            Nous nous sommes réparti les tâches à trois et avons utilisé Git pour partager
+            nos modifications.
+          </p>
+          <p>
+            J’ai travaillé sur le serveur en PHP avec Laravel, notamment sur l’authentification
+            avec Laravel Breeze, et sur l’interface avec Tailwind CSS.
+          </p>
+        </section>
+
+        <section class="detail-projet-section" aria-labelledby="todolink-tests">
+          <p class="detail-projet-section-label">Tests et bilan</p>
+          <h2 id="todolink-tests">Tester puis présenter la solution</h2>
+          <p>
+            Avant la soutenance, j’ai réalisé des tests fonctionnels et corrigé des anomalies.
+            Le jour de la présentation, j’ai expliqué nos choix techniques à l’évaluateur et
+            apporté des modifications en direct.
+          </p>
+          <p>
+            Ce que je retiens de la soutenance, c’est l’intérêt de partir d’un exemple concret.
+            Suivre une tâche depuis sa création jusqu’au calendrier permet d’expliquer comment
+            le formulaire, le tableau de bord et les échéances fonctionnent ensemble.
+          </p>
         </section>
 
         <section class="detail-projet-section" aria-labelledby="todolink-captures">
